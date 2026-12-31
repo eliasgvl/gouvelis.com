@@ -8,7 +8,11 @@
 <meta name="author" content="Michail-Angelos Gkouvelis">
 
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="canonical" href="https://gouvelis.com/mag/aerodynamics.html">
 
 
@@ -32,9 +36,8 @@
 <link rel="icon" type="image/png" href="assets/img/logo.png">
 <link rel="apple-touch-icon" href="assets/img/logo.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 
 </head>
@@ -52,6 +55,10 @@
     </a>
 
     <nav class="site-nav" aria-label="Primary">
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
         <span></span><span></span><span></span>
       </button>
@@ -104,9 +111,9 @@
       </div>
       <div class="case-cols case-cols-reverse">
         <div class="case-prose">
-          <p>The exterior programme ran as a closed loop on a three-week clock, and the loop is the claim &mdash; not the number at the end of it. Each candidate went: geometry generated in CAD, checked for kinematic clearance against the steering and suspension envelope, checked for composite manufacturability, then submitted for CFD with results back the same working day. Anything that failed one of the first two checks never reached the solver.</p>
+          <p>The exterior programme ran as a closed loop on a three-week clock, and the loop is the claim &mdash; not the number at the end of it. Each candidate went: geometry generated in CAD, checked for kinematic clearance against the steering and suspension envelope, checked for composite manufacturability, then submitted for computational fluid dynamics (CFD) with results back the same working day. Anything that failed one of the first two checks never reached the solver.</p>
           <p>That ordering is deliberate. A shape that is 3% better and cannot be infused without fibre bridging at a concave transition is not 3% better; it is unbuildable, and finding that out after the CFD is how a freeze slips. When the shape froze on Day 21 it had been simultaneously satisfied on aerodynamic performance, steering and suspension packaging, regulatory dimensional limits and manufacturability, with no post-freeze rework.</p>
-          <p>The record shows seven exterior versions run across that window, and complete solver reports now exist for all of them. Four &mdash; marking each step of the service's quality tier, with dates, cell counts, frontal areas and the step where C<sub>d</sub> went up while C<sub>d</sub>A<sub>f</sub> came down &mdash; are tabulated on the <a href="pyrforos-iv.html">PYRFOROS IV case study</a>.</p>
+          <p>The record shows seven exterior versions (V1&ndash;V7) run across that window, with solver reports dated 22 October to 15 December 2025, and complete solver reports now exist for all of them. Over the programme the drag coefficient fell from 0.299 to 0.111 &mdash; referenced to a frontal area of 0.882&nbsp;m&sup2;, itself down from 1.147&nbsp;m&sup2; on the previous generation &mdash; and drag area by 71% overall. Four of the reports &mdash; marking each step of the service's quality tier, with dates, cell counts, frontal areas and the step where C<sub>d</sub> went up while C<sub>d</sub>A<sub>f</sub> came down &mdash; are tabulated below.</p>
         </div>
         <figure class="case-figure">
           
@@ -117,6 +124,25 @@
 
       <img src="assets/img/pyrforos-iv-body-iterations.png" alt="Three dark CAD renders of the body side by side, left to right: a blunt high-shouldered form, an intermediate shape with a flatter deck, and the final low fastback with a long rear taper" class="case-photo img-slot-case" width="1320" height="511" loading="lazy" decoding="async">
       <p class="fig-caption">FIG. 03 &mdash; Body geometry at iterations V1, V3 and V7</p>
+
+      <div class="sweep-panel" id="quality-tiers">
+        <h3 class="panel-title">The quality-tier progression</h3>
+        <p class="case-prose-note">Seven exterior versions were run, and complete solver reports now exist for all of them. The four below step through the service's quality tiers &mdash; including the one that argues against the headline number. On 10 November the drag coefficient went <em>up</em>, 0.118 to 0.124, while drag area went <em>down</em>, 0.110 to 0.106&nbsp;m&sup2;. Nothing had regressed: frontal area had been cut from 0.9306 to 0.8550&nbsp;m&sup2;, and C<sub>d</sub> is normalised on that area. The car only ever felt C<sub>d</sub>A<sub>f</sub>. That single step is the drag-area-not-drag-coefficient argument playing out in our own data, and it is a better argument than the &minus;63% headline.</p>
+        <div class="case-table-wrap">
+          <table class="case-table">
+            <thead>
+              <tr><th scope="col">Report date</th><th scope="col">Cells</th><th scope="col">A<sub>f</sub> [m&sup2;]</th><th scope="col">C<sub>d</sub></th><th scope="col">C<sub>d</sub>A<sub>f</sub> [m&sup2;]</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>22 Oct 2025</td><td>5,029,697</td><td>0.9301</td><td>0.145</td><td>0.135</td></tr>
+              <tr><td>30 Oct 2025</td><td>16,029,989</td><td>0.9306</td><td>0.118</td><td>0.110</td></tr>
+              <tr><td>10 Nov 2025</td><td>15,940,897</td><td>0.8550</td><td>0.124</td><td>0.106</td></tr>
+              <tr class="case-table-row-final"><td>15 Dec 2025 &mdash; frozen</td><td>29,990,000</td><td>0.8820</td><td>0.111</td><td>0.098</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sweep-axis-caption">Source: four of the seven NablaFlow AeroCloud reports on file, marking each step of the service's quality tier &mdash; <code>BodyShell_Test_42d8bb</code>, <code>BodyShell_efbf6b</code>, <code>BodyShell_325c53</code>, <code>Body_Shell_f59d02</code> &mdash; all at yaw 0&deg;. The solver setup, and the three things the service does not disclose about it, are set out in section 05 below.</p>
+      </div>
     </div>
   </section>
 
@@ -135,7 +161,6 @@
       <button data-field="drag" aria-pressed="false">DRAG</button>
       <button data-field="friction" aria-pressed="false">FRICTION</button>
       <button data-field="heat_transfer" aria-pressed="false">HEAT TRANSFER</button>
-      <button data-field="curle_noise_db" aria-pressed="false">CURLE NOISE</button>
       <button data-field="plain" aria-pressed="false">UNCOLOURED</button>
     </div>
   </div>
@@ -214,6 +239,31 @@
           </ul>
         </div>
       </div>
+
+      <div class="sweep-panel" id="yaw-sweep">
+        <h3 class="panel-title">Off axis: the yaw sweep</h3>
+        <p class="case-prose-note">A separate ten-angle yaw sweep was run on a later body, and it is the more interesting result. Side force dominates: the side-force coefficient reaches C<sub>s</sub>&nbsp;= 1.759, an order of magnitude above the drag coefficient the car is sold on. Drag does not simply fall away off axis either &mdash; it <em>rises</em> first, peaking at C<sub>d</sub>&nbsp;0.146 at 30&deg; yaw, 36% above the same run&rsquo;s own zero-yaw value. And the reported yaw-moment coefficient rises from C<sub>y</sub>&nbsp;&minus;0.196 at 15&deg; to 2.072 at 135&deg;, before falling to approximately zero at 180&deg; &mdash; the sweep spans 0&ndash;180&deg;, and the sign convention and moment reference are not stated in the export. A real crosswind at modest yaw costs meaningfully more than the headline figure suggests, and it loads the car sideways far harder than it loads it rearwards. That is the honest caveat on a low C<sub>d</sub>, and it is the load case the headline number does not describe.</p>
+        <div class="case-table-wrap">
+          <table class="case-table">
+            <thead>
+              <tr><th scope="col">Yaw [&deg;]</th><th scope="col">C<sub>d</sub></th><th scope="col">C<sub>s</sub></th><th scope="col">C<sub>l</sub></th><th scope="col">C<sub>y</sub></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0</td><td>0.107</td><td>0.000</td><td>&minus;0.266</td><td>0.000</td></tr>
+              <tr><td>15</td><td>0.136</td><td>0.502</td><td>0.213</td><td>&minus;0.196</td></tr>
+              <tr><td>30</td><td>0.146</td><td>1.159</td><td>1.077</td><td>&minus;0.073</td></tr>
+              <tr><td>45</td><td>0.035</td><td>1.673</td><td>1.266</td><td>0.137</td></tr>
+              <tr><td>75</td><td>&minus;0.126</td><td>1.690</td><td>0.119</td><td>0.628</td></tr>
+              <tr><td>90</td><td>&minus;0.151</td><td>1.631</td><td>&minus;0.269</td><td>0.946</td></tr>
+              <tr><td>105</td><td>&minus;0.162</td><td>1.665</td><td>0.189</td><td>1.402</td></tr>
+              <tr class="case-table-row-final"><td>135</td><td>0.002</td><td>1.759</td><td>2.169</td><td>2.072</td></tr>
+              <tr><td>165</td><td>&minus;0.201</td><td>0.424</td><td>0.688</td><td>0.845</td></tr>
+              <tr><td>180</td><td>&minus;0.192</td><td>0.007</td><td>0.309</td><td>&minus;0.003</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sweep-axis-caption">Source: <code>Yaw_02f416.pdf</code>, NablaFlow AeroCloud, 10 June 2026, 199 pp. Note: a different, later body than the December geometry in the quality-tier table in section 01 &mdash; its own zero-yaw C<sub>d</sub> is 0.107, not 0.111, and the frontal area it implies is 0.888&nbsp;m&sup2;, not 0.8820. The two runs are not interchangeable; every number in this table belongs to this run only.</p>
+      </div>
     </div>
   </section>
 
@@ -226,7 +276,7 @@
       <div class="case-cols">
         <div class="case-prose">
           <p>The frozen body generates a small net downforce: F<sub>l</sub>&nbsp;=&nbsp;&minus;15.76&nbsp;N, C<sub>l</sub>&nbsp;=&nbsp;&minus;0.309. That is about 2.0% of the 80&nbsp;kg car&rsquo;s weight, or 1.1% of the 150&nbsp;kg vehicle-and-driver weight the <a href="suspension.html">suspension</a> work uses.</p>
-          <p>On a car chasing lap time that sentence would be a selling point. Here it is a debit. Normal load is what rolling resistance is proportional to, and rolling resistance and mass are 26% of the lap energy budget &mdash; so it adds to the normal-load-dependent part of that allocation, not to the allocation as a whole. It was accepted because it stayed inside that allocation. Its effect on stability is not established by this data: the <a href="pyrforos-iv.html">yaw sweep</a> is a later body and returns positive lift at several angles. But it is recorded as a cost that was accepted, not as a benefit that was engineered, and the two are not the same claim.</p>
+          <p>On a car chasing lap time that sentence would be a selling point. Here it is a debit. Normal load is what rolling resistance is proportional to, and rolling resistance and mass are 26% of the lap energy budget &mdash; so it adds to the normal-load-dependent part of that allocation, not to the allocation as a whole. It was accepted because it stayed inside that allocation. Its effect on stability is not established by this data: the <a href="#yaw-sweep">yaw sweep</a> is a later body and returns positive lift at several angles. But it is recorded as a cost that was accepted, not as a benefit that was engineered, and the two are not the same claim.</p>
           <p>The efficiency the whole exercise was for: aerodynamic power demand at the 9.72&nbsp;m/s (35&nbsp;km/h) competition cruise fell from roughly 193&nbsp;W on the previous car to <strong>55.2&nbsp;W</strong>.</p>
         </div>
       </div>
@@ -245,7 +295,7 @@
           <p>The frozen-geometry run is dated 15 December 2025, on AeroCloud platform version v7 &mdash; the platform's version, not design iteration V7 &mdash; at the service's <em>Pro</em> quality tier, on 29,990,000 cells. Air at &rho;&nbsp;=&nbsp;1.225&nbsp;kg/m&sup3; and &nu;&nbsp;=&nbsp;14.6&nbsp;cSt, free stream 9.72&nbsp;m/s, moving ground plane and active wheel rotation both enabled, model envelope 3.357&nbsp;&times;&nbsp;1.283&nbsp;&times;&nbsp;1.051&nbsp;m and wetted area 15.3952&nbsp;m&sup2;. On body length that gives Re&nbsp;=&nbsp;2.235&nbsp;&times;&nbsp;10<sup>6</sup>.</p>
           <p>What the report does not give is the part a reader with a CFD background will want first: <strong>no turbulence model, no near-wall treatment, no y+ distribution.</strong> It states only that the results are calculated from the time-averaged flow field, and warns of modelling, discretization and iteration error. The report does not specify them &mdash; they are absent from what came back, not withheld here. Anyone weighing a C<sub>d</sub> of 0.111 on a 0.882&nbsp;m&sup2; frontal area should weigh that alongside it.</p>
           <p>Nor is the run history a mesh-independence study. The four tabulated iterations step through the service's quality tiers &mdash; Basic at 5.0&nbsp;M cells, Standard at 16.0&nbsp;M and 15.9&nbsp;M, Pro at 29.99&nbsp;M &mdash; which is a cost strategy: cheap runs to explore the shape, one expensive run to settle it. The geometry changed between runs at the same time as the cell count, so neither variable is isolated and the progression cannot be read as convergence. 29.99&nbsp;M cells is a mesh size, not a justification.</p>
-          <p>One last piece of bookkeeping. I hold BETA CAE certification in ANSA, EPILYSIS and META, and that toolchain is what ran the <a href="monocoque.html">monocoque FEA</a>. It is not what ran this. The CFD here is AeroCloud, and the two should not be folded together just because both say &ldquo;simulation&rdquo;.</p>
+          <p>One last piece of bookkeeping. I have BETA CAE Systems training in ANSA, EPILYSIS and META, and that toolchain is what ran the <a href="monocoque.html">monocoque finite element analysis (FEA)</a>. It is not what ran this. The CFD here is AeroCloud, and the two should not be folded together just because both say &ldquo;simulation&rdquo;.</p>
         </div>
       </div>
       <nav class="case-nav" aria-label="Case study navigation">

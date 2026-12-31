@@ -4,17 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PYRFOROS IV Monocoque & Composites — Michail-Angelos Gkouvelis</title>
-<meta name="description" content="PYRFOROS IV's load-bearing CFRP monocoque: RVE-homogenised laminate, a regional ply schedule, five FEA load cases at Tsai-Wu RF >= 1.0, and the suspension change that made a 2.1 mm shell possible.">
+<meta name="description" content="PYRFOROS IV's load-bearing CFRP monocoque: RVE-homogenised laminate, a regional ply schedule, five FEA load cases at Tsai-Wu RF >= 1.0, and the suspension change that made a 2.1 mm average-thickness shell possible.">
 <meta name="author" content="Michail-Angelos Gkouvelis">
 
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="canonical" href="https://gouvelis.com/mag/monocoque.html">
 
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="PYRFOROS IV Monocoque & Composites — Michail-Angelos Gkouvelis">
-<meta property="og:description" content="PYRFOROS IV's load-bearing CFRP monocoque: RVE-homogenised laminate, a regional ply schedule, five FEA load cases at Tsai-Wu RF >= 1.0, and the suspension change that made a 2.1 mm shell possible.">
+<meta property="og:description" content="PYRFOROS IV's load-bearing CFRP monocoque: RVE-homogenised laminate, a regional ply schedule, five FEA load cases at Tsai-Wu RF >= 1.0, and the suspension change that made a 2.1 mm average-thickness shell possible.">
 <meta property="og:image" content="https://gouvelis.com/mag/assets/img/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,16 +29,15 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PYRFOROS IV Monocoque & Composites — Michail-Angelos Gkouvelis">
-<meta name="twitter:description" content="PYRFOROS IV's load-bearing CFRP monocoque: RVE-homogenised laminate, a regional ply schedule, five FEA load cases at Tsai-Wu RF >= 1.0, and the suspension change that made a 2.1 mm shell possible.">
+<meta name="twitter:description" content="PYRFOROS IV's load-bearing CFRP monocoque: RVE-homogenised laminate, a regional ply schedule, five FEA load cases at Tsai-Wu RF >= 1.0, and the suspension change that made a 2.1 mm average-thickness shell possible.">
 <meta name="twitter:image" content="https://gouvelis.com/mag/assets/img/og-cover.jpg">
 <meta name="twitter:image:alt" content="Michail-Angelos Gkouvelis, Head of Mechanical Engineering, Prometheus Eco Racing (NTUA)">
 
 <link rel="icon" type="image/png" href="assets/img/logo.png">
 <link rel="apple-touch-icon" href="assets/img/logo.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 
 </head>
@@ -52,6 +55,10 @@
     </a>
 
     <nav class="site-nav" aria-label="Primary">
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
         <span></span><span></span><span></span>
       </button>
@@ -69,7 +76,7 @@
     <div class="container" data-reveal>
       <p class="case-eyebrow"><a href="prometheus.html" class="case-eyebrow-link">Prometheus Eco Racing</a> / PYRFOROS IV subsystem &middot; NTUA</p>
       <h1 class="case-title case-title-sm">Monocoque &amp; Composites<span class="dot">.</span></h1>
-      <p class="case-lede">The bodywork <em>is</em> the chassis &mdash; a foam-core CFRP sandwich that replaced the previous car's steel spaceframe and its non-structural fairing outright. The laminate was designed region by region against the load state at each location, from material properties derived rather than looked up.</p>
+      <p class="case-lede">The bodywork <em>is</em> the chassis &mdash; a foam-core carbon-fibre-reinforced polymer (CFRP) sandwich that replaced the previous car's steel spaceframe and its non-structural fairing outright. The laminate was designed region by region against the load state at each location, from material properties derived rather than looked up.</p>
       <img src="assets/img/pyrforos-iv-cfrp-rve-model.png" alt="Micromechanical stress plot of the carbon-fibre representative volume element: a woven fabric block sectioned to show the tows, contoured from blue through green to red where stress concentrates at the tow crossovers, with a numeric legend at left" class="case-photo img-slot-case" width="1500" height="540" loading="eager" fetchpriority="high" decoding="async">
       <p class="fig-caption">FIG. 01 &mdash; RVE micromechanical model &mdash; where the laminate properties come from</p>
     </div>
@@ -77,7 +84,7 @@
     <div class="case-stat-bar">
       <dl class="container case-stat-bar-inner">
         <div class="case-stat">
-          <dt>Average thickness</dt>
+          <dt title="Average across regions built with different core thicknesses and ply counts">Average thickness</dt>
           <dd><span class="case-stat-accent" data-count="2.1" data-decimals="1">2.1</span><span class="unit">mm</span></dd>
         </div>
         <div class="case-stat">
@@ -89,7 +96,7 @@
           <dd>&ge;&nbsp;<span class="case-stat-accent" data-count="1.0" data-decimals="1">1.0</span><span class="unit">Tsai&ndash;Wu</span></dd>
         </div>
         <div class="case-stat">
-          <dt>Body &amp; aeroshell BOM</dt>
+          <dt title="Bill of materials">Body &amp; aeroshell BOM</dt>
           <dd><span class="case-stat-accent" data-count="21.93" data-decimals="2">21.93</span><span class="unit">kg, 14 parts</span></dd>
         </div>
       </dl>
@@ -105,8 +112,8 @@
       <div class="case-cols">
         <div class="case-prose">
           <p>PYRFOROS III carried two compounding problems, and only one of them was a composites problem. It ran with no suspension at all, so vertical impact loads at the chassis mounting points exceeded 4.5&nbsp;g &mdash; which forced an over-engineered layup simply to keep the shell from delaminating. And its bodywork carried no structural load, so the steel spaceframe underneath had to be sized independently for every load case. Structure and aerodynamic surface were two separate objects, and neither could be optimised without penalising the other.</p>
-          <p>That is the honest reading of the 2.1&nbsp;mm average thickness this shell runs at: it is downstream of the <a href="suspension.html">suspension</a>, not of a cleverer laminate. Once road-shock energy is filtered before it reaches the mounts, peak transmitted chassis load drops by a reported 65% and the laminate no longer has to be sized for the impact loads the last car took straight through its mounts. Consolidating the structural load paths into the composite shell then removed the redundant frame mass outright.</p>
-          <p>Both changes were made in the same programme, and together they are what took the structural mass out. The generational mass comparison lives on the <a href="pyrforos-iv.html">PYRFOROS IV case study</a>.</p>
+          <p>That is the honest reading of the 2.1&nbsp;mm average thickness this shell runs at &mdash; the average across regions built with different core thicknesses and ply counts: it is downstream of the <a href="suspension.html">suspension</a>, not of a cleverer laminate. Once road-shock energy is filtered before it reaches the mounts, peak transmitted chassis load drops by a reported 65% and the laminate no longer has to be sized for the impact loads the last car took straight through its mounts. Consolidating the structural load paths into the composite shell then removed the redundant frame mass outright.</p>
+          <p>Both changes were made in the same programme, and together they are what took the structural mass out. The generational mass comparison lives on the <a href="prometheus.html">Prometheus Eco Racing team page</a>.</p>
         </div>
         <figure class="case-figure">
           <img src="assets/img/pyrforos-iv-monocoque-layer-model.png" alt="CAE thickness contour of the monocoque shell viewed from the side, the surface coloured green over most of the tub and red across the rear bulkhead region, with a thickness legend at lower right" class="case-photo img-slot-case-detail" width="434" height="267" loading="lazy" decoding="async">
@@ -126,7 +133,7 @@
         <div class="case-prose">
           <p>A composite datasheet describes somebody else's laminate: their fabric, their resin, their cure, their fibre volume fraction. Using those numbers to size a structure means the safety margin is partly covering the difference between their process and yours, and you cannot see how much of it is doing that.</p>
           <p>So the orthotropic properties for this shell were homogenised from a micro-mechanical representative volume element built around the team's own epoxy system &mdash; the same method the <a href="cfrp-wheel.html">thesis wheel programme</a> used, carried into a second vehicle on a different team. FIG. 01 is that model. What comes out of it is a material card describing the system that will actually be infused rather than somebody else&rsquo;s laminate. It is a modelled property set, not a measured one.</p>
-          <p>Ply count and orientation then follow the FEA-driven load state at each location rather than being applied uniformly, and the sandwich construction carries bending through section depth instead of ply count &mdash; which is what keeps virgin carbon volume down. The laminate is a foam-core sandwich because that is the cheapest way, in mass, to buy the second moment of area.</p>
+          <p>Ply count and orientation then follow the load state from finite element analysis (FEA) at each location rather than being applied uniformly, and the sandwich construction carries bending through section depth instead of ply count &mdash; which is what keeps virgin carbon volume down. The laminate is a foam-core sandwich because that is the cheapest way, in mass, to buy the second moment of area.</p>
         </div>
         <figure class="case-figure">
           <img src="assets/img/pyrforos-iv-cfrp-rve-model.png" alt="The same RVE micromechanical stress model, showing the woven tow architecture in section with the stress contour concentrated along the fibre bundles" class="case-photo img-slot-case-detail" width="1500" height="540" loading="lazy" decoding="async">
@@ -146,7 +153,7 @@
         <div class="case-prose">
           <p>The shell is not one laminate. It is four, assigned by region, and the differences between them are where the mass argument is actually won: a ply added where the load is, a core dropped where a fastener goes through, an aluminium layer only where a suspension clevis bolts on.</p>
           <p>Across all four regions the shell consumes roughly 12.9&nbsp;m&sup2; of 2&times;2 twill and 9.6&nbsp;m&sup2; of biaxial fabric. The subsystem is configuration-controlled as 14 part numbers at 21.93&nbsp;kg &mdash; mechanical and structural only; battery, power electronics and harness are tracked separately.</p>
-          <p>Which of these stacks got built was not an opinion. It came out of a 19-candidate layup sweep, scored on mass, displacement and failure index, with every losing candidate published &mdash; that sweep is on the <a href="pyrforos-iv.html">PYRFOROS IV case study</a> as a rotatable 3D scatter with a data table beneath it.</p>
+          <p>Which of these stacks got built was not an opinion; the sweep that chose it, with every losing candidate published, follows below.</p>
         </div>
         <div class="case-scope-card">
           <span class="case-scope-label">Four stacks, by region</span>
@@ -157,6 +164,105 @@
             <li><strong>Bulkhead</strong> &mdash; twill / biaxial / twill / 10&nbsp;mm M80 Corecell / twill / biaxial / twill.</li>
           </ul>
         </div>
+      </div>
+
+      <div class="sweep-panel" id="layup-sweep">
+        <p class="case-prose-note">The production laminate came out of a 19-iteration layup sweep: every candidate stack was simulated across four load cases &mdash; weight, bump, braking, and turn &mdash; and held under a failure index (FI) of 1, then scored on a weighted blend of mass (55%), displacement (35%), and failure index (10%). The highest-scoring stack won &mdash; 11.75&nbsp;kg simulated shell mass, its worst-case failure index of 0.371 and displacement of 12.4&nbsp;mm both arriving in the bump case.</p>
+        <div class="compare-legend">
+          <span class="compare-legend-item"><span class="compare-legend-dot compare-legend-dot-before"></span>Layup iterations (19)</span>
+          <span class="compare-legend-item"><span class="compare-legend-dot compare-legend-dot-after"></span>Selected laminate</span>
+        </div>
+        <p class="cube3d-hint">Drag to rotate &middot; axes: mass (x) &middot; failure index (y) &middot; displacement (z)</p>
+        <div class="cube3d-outer" data-cube3d>
+          <div class="cube3d-scene-wrap">
+            <div class="cube3d-scene" role="img" aria-label="Rotatable 3D scatter of 19 monocoque layup iterations across simulated structure mass (10.3&ndash;14.7 kg), worst-case failure index (0.30&ndash;0.881), and worst-case displacement (8.2&ndash;33.2 millimetres). The selected laminate sits at 11.75 kilograms, failure index 0.371, displacement 12.4 millimetres: the highest weighted score, though other candidates are lighter, or have a lower failure index, or less displacement.">
+              <div class="cube3d-group">
+                <div class="cube3d-edge cube3d-edge-x" style="--x:0px;--y:-140px;--z:-140px;"></div>
+                <div class="cube3d-edge cube3d-edge-x" style="--x:0px;--y:-140px;--z:140px;"></div>
+                <div class="cube3d-edge cube3d-edge-x" style="--x:0px;--y:140px;--z:-140px;"></div>
+                <div class="cube3d-edge cube3d-edge-x" style="--x:0px;--y:140px;--z:140px;"></div>
+                <div class="cube3d-edge cube3d-edge-y" style="--x:-140px;--y:0px;--z:-140px;"></div>
+                <div class="cube3d-edge cube3d-edge-y" style="--x:-140px;--y:0px;--z:140px;"></div>
+                <div class="cube3d-edge cube3d-edge-y" style="--x:140px;--y:0px;--z:-140px;"></div>
+                <div class="cube3d-edge cube3d-edge-y" style="--x:140px;--y:0px;--z:140px;"></div>
+                <div class="cube3d-edge cube3d-edge-z" style="--x:-140px;--y:-140px;--z:0px;"></div>
+                <div class="cube3d-edge cube3d-edge-z" style="--x:-140px;--y:140px;--z:0px;"></div>
+                <div class="cube3d-edge cube3d-edge-z" style="--x:140px;--y:-140px;--z:0px;"></div>
+                <div class="cube3d-edge cube3d-edge-z" style="--x:140px;--y:140px;--z:0px;"></div>
+
+                <div class="cube3d-tick" style="--x:-140.0px;--y:175px;--z:165px;"><i>10 kg</i></div>
+                <div class="cube3d-tick" style="--x:-84.0px;--y:175px;--z:165px;"><i>11</i></div>
+                <div class="cube3d-tick" style="--x:-28.0px;--y:175px;--z:165px;"><i>12</i></div>
+                <div class="cube3d-tick" style="--x:28.0px;--y:175px;--z:165px;"><i>13</i></div>
+                <div class="cube3d-tick" style="--x:84.0px;--y:175px;--z:165px;"><i>14</i></div>
+                <div class="cube3d-tick" style="--x:140.0px;--y:175px;--z:165px;"><i>15</i></div>
+
+                <div class="cube3d-tick" style="--x:-175px;--y:140.0px;--z:165px;"><i>0</i></div>
+                <div class="cube3d-tick" style="--x:-175px;--y:70.0px;--z:165px;"><i>0.25</i></div>
+                <div class="cube3d-tick" style="--x:-175px;--y:0.0px;--z:165px;"><i>0.5</i></div>
+                <div class="cube3d-tick" style="--x:-175px;--y:-70.0px;--z:165px;"><i>0.75</i></div>
+                <div class="cube3d-tick" style="--x:-175px;--y:-140.0px;--z:165px;"><i>FI 1.0</i></div>
+
+                <div class="cube3d-tick" style="--x:-175px;--y:175px;--z:119.8px;"><i>10 mm disp.</i></div>
+                <div class="cube3d-tick" style="--x:-175px;--y:175px;--z:7.8px;"><i>20</i></div>
+                <div class="cube3d-tick" style="--x:-175px;--y:175px;--z:-104.2px;"><i>30</i></div>
+
+                <div class="cube3d-point" style="--x:-121.5px;--y:-106.7px;--z:-140.0px;" title="Sim 3 (Suspension Core): 10.33 kg, max FI 0.881, max disp 33.2 mm"><i class="cube3d-point-dot"></i></div>
+                <div class="cube3d-point" style="--x:-104.2px;--y:-106.1px;--z:-113.1px;" title="Sim 4 (Core Seat): 10.64 kg, max FI 0.879, max disp 30.8 mm"><i class="cube3d-point-dot"></i></div>
+                <div class="cube3d-point" style="--x:-68.9px;--y:-102.8px;--z:-56.0px;" title="Sim 5: 11.27 kg, max FI 0.867, max disp 25.7 mm"><i class="cube3d-point-dot"></i></div>
+                <div class="cube3d-point" style="--x:-62.2px;--y:-102.2px;--z:-40.3px;" title="Sim 6: 11.39 kg, max FI 0.865, max disp 24.3 mm"><i class="cube3d-point-dot"></i></div>
+                <div class="cube3d-point" style="--x:-50.4px;--y:-63.6px;--z:41.4px;" title="Sim 8: 11.6 kg, max FI 0.727, max disp 17 mm"><i class="cube3d-point-dot"></i></div>
+                <div class="cube3d-point cube3d-point-win" style="--x:-42.0px;--y:36.1px;--z:92.6px;" title="Sim 20 (selected laminate): 11.75 kg, max FI 0.371, max disp 12.43 mm"><i class="cube3d-point-pulse"><i class="cube3d-point-pulse-ring"></i></i><i class="cube3d-point-dot"></i></div>
+                <div class="cube3d-point" style="--x:-33.6px;--y:-63.6px;--z:42.6px;" title="Sim 9: 11.9 kg, max FI 0.727, max disp 16.9 mm"><i class="cube3d-point-dot"></i></div>
+                <div class="cube3d-point" style="--x:-28.0px;--y:-56.6px;--z:43.7px;" title="Sim 7: 12 kg, max FI 0.702, max disp 16.8 mm"><i class="cube3d-point-dot"></i></div>
+                <div class="cube3d-point" style="--x:11.2px;--y:28.0px;--z:123.6px;" title="Sim 19: 12.7 kg, max FI 0.4, max disp 9.66 mm"><i class="cube3d-point-dot"></i></div>
+                <div class="cube3d-point" style="--x:11.2px;--y:-1.7px;--z:62.7px;" title="Sim 11: 12.7 kg, max FI 0.506, max disp 15.1 mm"><i class="cube3d-point-dot"></i></div>
+                <div class="cube3d-point" style="--x:21.3px;--y:-1.4px;--z:81.8px;" title="Sim 13: 12.88 kg, max FI 0.505, max disp 13.4 mm"><i class="cube3d-point-dot"></i></div>
+                <div class="cube3d-point" style="--x:22.4px;--y:-2.0px;--z:84.0px;" title="Sim 12: 12.9 kg, max FI 0.507, max disp 13.2 mm"><i class="cube3d-point-dot"></i></div>
+                <div class="cube3d-point" style="--x:50.4px;--y:56.0px;--z:108.5px;" title="Sim 21 (5mm Core): 13.4 kg, max FI 0.3, max disp 11.01 mm"><i class="cube3d-point-dot"></i></div>
+                <div class="cube3d-point" style="--x:61.6px;--y:-56.0px;--z:50.4px;" title="Sim 10: 13.6 kg, max FI 0.7, max disp 16.2 mm"><i class="cube3d-point-dot"></i></div>
+                <div class="cube3d-point" style="--x:67.2px;--y:15.4px;--z:100.8px;" title="Sim 16: 13.7 kg, max FI 0.445, max disp 11.7 mm"><i class="cube3d-point-dot"></i></div>
+                <div class="cube3d-point" style="--x:79.0px;--y:34.4px;--z:97.9px;" title="Sim 14: 13.91 kg, max FI 0.377, max disp 11.96 mm"><i class="cube3d-point-dot"></i></div>
+                <div class="cube3d-point" style="--x:83.4px;--y:38.6px;--z:140.0px;" title="Sim 18: 13.99 kg, max FI 0.362, max disp 8.2 mm"><i class="cube3d-point-dot"></i></div>
+                <div class="cube3d-point" style="--x:108.1px;--y:36.1px;--z:125.1px;" title="Sim 15: 14.43 kg, max FI 0.371, max disp 9.53 mm"><i class="cube3d-point-dot"></i></div>
+                <div class="cube3d-point" style="--x:124.9px;--y:42.0px;--z:128.4px;" title="Sim 17: 14.73 kg, max FI 0.35, max disp 9.24 mm"><i class="cube3d-point-dot"></i></div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="cube3d-reset">Reset view</button>
+        </div>
+        <p class="sweep-axis-caption">Mass [kg] (x) &middot; failure index (y) &middot; displacement [mm] (z) &middot; drag or touch to rotate</p>
+        <details class="cube3d-table-details">
+          <summary>View as table</summary>
+          <div class="cube3d-table-wrap">
+            <table class="cube3d-table">
+              <thead>
+                <tr><th scope="col">Sim</th><th scope="col">Mass [kg]</th><th scope="col">Max FI</th><th scope="col">Max disp [mm]</th><th scope="col">Score</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>3 &mdash; Suspension Core</td><td>10.33</td><td>0.881</td><td>33.2</td><td>2.222</td></tr>
+                <tr><td>4 &mdash; Core Seat</td><td>10.64</td><td>0.879</td><td>30.8</td><td>2.165</td></tr>
+                <tr><td>5</td><td>11.27</td><td>0.867</td><td>25.7</td><td>2.073</td></tr>
+                <tr><td>6</td><td>11.39</td><td>0.865</td><td>24.3</td><td>2.076</td></tr>
+                <tr><td>8</td><td>11.6</td><td>0.727</td><td>17</td><td>2.440</td></tr>
+                <tr class="cube3d-row-win"><td>20 &mdash; selected</td><td>11.75</td><td>0.371</td><td>12.43</td><td>2.995</td></tr>
+                <tr><td>9</td><td>11.9</td><td>0.727</td><td>16.9</td><td>2.241</td></tr>
+                <tr><td>7</td><td>12</td><td>0.702</td><td>16.8</td><td>2.200</td></tr>
+                <tr><td>19</td><td>12.7</td><td>0.4</td><td>9.66</td><td>2.350</td></tr>
+                <tr><td>11</td><td>12.7</td><td>0.506</td><td>15.1</td><td>2.004</td></tr>
+                <tr><td>13</td><td>12.88</td><td>0.505</td><td>13.4</td><td>1.990</td></tr>
+                <tr><td>12</td><td>12.9</td><td>0.507</td><td>13.2</td><td>1.988</td></tr>
+                <tr><td>21 &mdash; 5mm Core</td><td>13.4</td><td>0.3</td><td>11.01</td><td>1.939</td></tr>
+                <tr><td>10</td><td>13.6</td><td>0.7</td><td>16.2</td><td>1.544</td></tr>
+                <tr><td>16</td><td>13.7</td><td>0.445</td><td>11.7</td><td>1.728</td></tr>
+                <tr><td>14</td><td>13.91</td><td>0.377</td><td>11.96</td><td>1.668</td></tr>
+                <tr><td>18</td><td>13.99</td><td>0.362</td><td>8.2</td><td>1.767</td></tr>
+                <tr><td>15</td><td>14.43</td><td>0.371</td><td>9.53</td><td>1.571</td></tr>
+                <tr><td>17</td><td>14.73</td><td>0.35</td><td>9.24</td><td>1.496</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -169,7 +275,7 @@
       </div>
       <div class="case-cols">
         <div class="case-prose">
-          <p>Five load scenarios were run in EPILYSIS and failure-checked in META against the Tsai&ndash;Wu criterion, non-linear: static at 1.0&nbsp;g vertical, cornering at 0.6&nbsp;g lateral, acceleration at 0.3&nbsp;g longitudinal, braking at 0.8&nbsp;g longitudinal, and bump impact at 2.5&ndash;3.0&nbsp;g vertical. The minimum reserve factor came back at or above 1.0 across every case, on every primary carbon layer.</p>
+          <p>Five linear static (SOL101) load scenarios were run in EPILYSIS, failure-checked in META against the Tsai&ndash;Wu criterion: static at 1.0&nbsp;g vertical, cornering at 0.6&nbsp;g lateral, acceleration at 0.3&nbsp;g longitudinal, braking at 0.8&nbsp;g longitudinal, and bump impact at 2.5&ndash;3.0&nbsp;g vertical. The minimum reserve factor came back at or above 1.0 across every case, on every primary carbon layer.</p>
           <p>Two things about that are worth stating plainly. Bump governs &mdash; it produces the worst failure index and the worst displacement in every one of the 19 layup candidates, so it is the case that sized this laminate. And the whole validation is simulation: no physical structural test of the monocoque was run, and the report documents none. The <a href="cfrp-wheel.html">wheel programme</a> is where a part of mine went onto a bench and got measured; the shell did not.</p>
           <p>Every CFRP-to-aluminium interface &mdash; clevises, mounting brackets &mdash; carries a laminated glass-fibre isolation layer against galvanic corrosion over the vehicle's service life, with joint loading validated to a safety factor of 3 under the per-lap load spectrum from the vehicle dynamics model. The shell is produced by controlled vacuum infusion rather than hand wet layup, which meters resin through the dry stack instead of leaving the ratio to whoever is holding the roller.</p>
         </div>
@@ -185,11 +291,13 @@
         </div>
       </div>
       <nav class="case-nav" aria-label="Case study navigation">
-        <a href="pyrforos-iv.html" class="case-nav-back">← PYRFOROS IV</a>
+        <a href="pyrforos-iv-concept.html" class="case-nav-back">← Concept &amp; architecture</a>
         <a href="aerodynamics.html" class="case-nav-next">Next: Aerodynamics &amp; CFD →</a>
       </nav>
     </div>
   </section>
+
+  <script src="assets/js/monocoque-3d.js"></script>
 
 </main>
 

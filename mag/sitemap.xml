@@ -11,11 +11,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gouvelis.com/mag/pyrforos-iv.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://gouvelis.com/mag/pyrforos-motor.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -82,11 +77,6 @@
   </url>
   <url>
     <loc>https://gouvelis.com/mag/robotics.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://gouvelis.com/mag/ebec-cbec.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

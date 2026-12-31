@@ -8,7 +8,11 @@
 <meta name="author" content="Michail-Angelos Gkouvelis">
 
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="canonical" href="https://gouvelis.com/mag/projects.html">
 
 
@@ -32,9 +36,8 @@
 <link rel="icon" type="image/png" href="assets/img/logo.png">
 <link rel="apple-touch-icon" href="assets/img/logo.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 
 </head>
@@ -52,6 +55,10 @@
     </a>
 
     <nav class="site-nav" aria-label="Primary">
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
         <span></span><span></span><span></span>
       </button>
@@ -87,11 +94,11 @@
       </div>
 
       <a href="prometheus.html" class="project-feature-card">
-        <img src="assets/img/pyrforos-iv-cornering.jpg" alt="PYRFOROS IV on track, Shell Eco-marathon Europe 2026" class="case-photo img-slot-feature" width="1200" height="1800">
+        <img src="assets/img/prometheus-feature.jpg" alt="PYRFOROS IV in side profile on track at Shell Eco-marathon Europe 2026, race number 717" class="case-photo img-slot-feature" width="1068" height="560">
         <div class="project-feature-body">
           <span class="project-feature-tag">Team programme · Sept 2025 – present</span>
           <h3>Prometheus Eco Racing</h3>
-          <p>NTUA's Shell Eco-marathon team, competing in the Battery Electric Urban Concept class. Head of Mechanical Engineering since September 2025, leading mechanical development of PYRFOROS IV across nine subsystems, with steering and transmission shared &mdash; 7th in the Urban Concept Battery-Electric category, and Vehicle Design Award winner, at Shell Eco-marathon Europe 2026.</p>
+          <p>NTUA's Shell Eco-marathon team, competing in the Battery Electric Urban Concept class. Head of Mechanical Engineering since September 2025, leading mechanical development of PYRFOROS IV across nine subsystems &mdash; 7th in the Urban Concept Battery-Electric category, and Vehicle Design Award winner, at Shell Eco-marathon Europe 2026.</p>
           <span class="project-feature-link">View team page →</span>
         </div>
       </a>
@@ -99,34 +106,34 @@
       <div class="project-card-grid" data-stagger>
         
         <a href="pyrforos-iv-concept.html" class="project-card">
-          <img src="assets/img/pyrforos-iv-concept-card.jpg" alt="CAD render of the PYRFOROS IV exterior form at design iteration V3, a rounded enclosed-wheel fastback shape" class="case-photo img-slot-card" width="748" height="380" loading="lazy" decoding="async">
+          <img src="assets/img/pyrforos-iv-concept-card.jpg" alt="Render of the PYRFOROS IV carbon-fibre body in three-quarter view, enclosed wheels under a rounded fastback with a bubble canopy" class="case-photo img-slot-card" width="748" height="380" loading="lazy" decoding="async">
           <div class="project-card-body">
             <span class="project-card-tag">Concept · Architecture</span>
             <h3>Concept &amp; Architecture</h3>
-            <p>A point-mass lap-simulation energy budget, 48% drag and 26% mass, run before the detailed geometry was defined &mdash; the enclosed-wheel packaging decision and the four architecture changes it produced.</p>
+            <p>The requirements, early concept decisions and team workload for the whole car &mdash; a lap-simulation energy budget, a 3-DoF corner-load model for the structure, the enclosed-wheel packaging decision and four architecture changes.</p>
             <span class="project-card-link">Case study →</span>
           </div>
         </a>
         <a href="monocoque.html" class="project-card">
-          <img src="assets/img/pyrforos-iv-cfrp-rve-model.png" alt="Micromechanical stress plot of the carbon-fibre representative volume element, the woven tows contoured from blue through green to red" class="case-photo img-slot-card" width="1500" height="540" loading="lazy" decoding="async">
+          <img src="assets/img/pyrforos-iv-monocoque-card.jpg" alt="The bare carbon-fibre monocoque shell on a workshop bench, cockpit open with the seat visible and a wheel-arch cut-out in the side" class="case-photo img-slot-card" width="748" height="380" loading="lazy" decoding="async">
           <div class="project-card-body">
             <span class="project-card-tag">Composites · Structural FEA</span>
             <h3>Monocoque &amp; Composites</h3>
-            <p>A load-bearing CFRP sandwich shell at 2.1 mm average thickness &mdash; RVE-homogenised laminate, four regional ply stacks, five load cases at Tsai&ndash;Wu RF &ge; 1.0.</p>
+            <p>A load-bearing carbon-fibre sandwich shell averaging 2.1 mm across regions of different core thickness and ply count &mdash; RVE-homogenised laminate, four regional ply stacks, five load cases at Tsai&ndash;Wu reserve factor &ge; 1.0.</p>
             <span class="project-card-link">Case study →</span>
           </div>
         </a>
         <a href="aerodynamics.html" class="project-card">
-          <img src="assets/img/pyrforos-iv-cfd-streamlines.png" alt="CFD result over the PYRFOROS IV body, streamlines wrapping the fastback shape with a red high-pressure region at the nose" class="case-photo img-slot-card" width="956" height="593" loading="lazy" decoding="async">
+          <img src="assets/img/pyrforos-iv-aero-card.jpg" alt="Render of the PYRFOROS IV body from the front three-quarter, a smooth carbon surface over enclosed wheels under a bubble canopy" class="case-photo img-slot-card" width="748" height="380" loading="lazy" decoding="async">
           <div class="project-card-body">
             <span class="project-card-tag">Aerodynamics · CFD</span>
             <h3>Aerodynamics &amp; CFD</h3>
-            <p>C<sub>d</sub> 0.111 (CFD) on a 0.882 m&sup2; frontal area &mdash; a component drag audit putting 40.35% on the wheel enclosures, lift logged as a cost, and what the solver report does not state.</p>
+            <p>C<sub>d</sub> 0.111 from computational fluid dynamics on a 0.882 m&sup2; frontal area &mdash; a component drag audit putting 40.35% on the wheel enclosures, lift logged as a cost, and what the solver report does not state.</p>
             <span class="project-card-link">Case study →</span>
           </div>
         </a>
         <a href="suspension.html" class="project-card">
-          <img src="assets/img/pyrforos-iv-suspension-render.png" alt="CAD assembly render of the double-wishbone front corners, central steering rack and trailing-arm rear on a plain background" class="case-photo img-slot-card" width="884" height="337" loading="lazy" decoding="async">
+          <img src="assets/img/pyrforos-iv-suspension-card.jpg" alt="The bare monocoque on a workshop stand with the front double-wishbone suspension, dampers and a brake disc fitted" class="case-photo img-slot-card" width="748" height="380" loading="lazy" decoding="async">
           <div class="project-card-body">
             <span class="project-card-tag">Vehicle Dynamics · Steering</span>
             <h3>Suspension &amp; Steering</h3>
@@ -158,7 +165,7 @@
       </div>
 
       <a href="tucer.html" class="project-feature-card">
-        <img src="assets/img/tucer-vehicle-trackside.jpg" alt="TUCer's Urban Concept Hydrogen prototype (#608) trackside at Shell Eco-marathon" class="case-photo img-slot-feature" width="1800" height="1217">
+        <img src="assets/img/tucer-feature.jpg" alt="TUCer's Urban Concept Hydrogen prototype (#608) trackside at Shell Eco-marathon" class="case-photo img-slot-feature" width="1068" height="560">
         <div class="project-feature-body">
           <span class="project-feature-tag">Team programme · 2019 – 2025</span>
           <h3>TUCer Team</h3>
@@ -170,11 +177,11 @@
       <div class="project-card-grid" data-stagger>
         
         <a href="cfrp-wheel.html" class="project-card">
-          <img src="assets/img/cfrp-wheel-card.jpg" alt="The old wire-spoked wheel beside the new single-piece tubeless carbon-fibre wheel" class="case-photo img-slot-card" width="748" height="380" loading="lazy" decoding="async">
+          <img src="assets/img/cfrp-wheel-card.jpg" alt="The old wire-spoked wheel beside the new tubeless carbon-fibre wheel with a one-piece rim" class="case-photo img-slot-card" width="748" height="380" loading="lazy" decoding="async">
           <div class="project-card-body">
             <span class="project-card-tag">Team Manager &amp; Lead Mechanical Engineer &middot; 2024&ndash;25</span>
             <h3>CFRP Composite Wheel</h3>
-            <p>Single-piece tubeless carbon-fibre wheel — RVE/FEA-validated to Tsai&ndash;Wu RF 1.54, -19.2% assembly mass. Best Thesis Award.</p>
+            <p>Tubeless carbon-fibre wheel with a one-piece rim — RVE and finite element validated to a Tsai&ndash;Wu reserve factor of 1.54, -19.2% assembly mass. Best Thesis Award.</p>
             <span class="project-card-link">Case study →</span>
           </div>
         </a>
@@ -315,21 +322,11 @@
         </a>
 
         <a href="robotics.html" class="project-card">
-          <img src="assets/img/persephone-assembly-card.jpg" alt="Bird's-eye and worm's-eye CAD renders of the Project Persephone hydroponic greenhouse" class="case-photo img-slot-card" width="748" height="380" loading="lazy" decoding="async">
+          <img src="assets/img/persephone-greenhouse-card.jpg" alt="The Project Persephone hydroponic greenhouse lit green: two tiers of white pipe with net pots inside a clear acrylic enclosure" class="case-photo img-slot-card" width="748" height="380" loading="lazy" decoding="async">
           <div class="project-card-body">
             <span class="project-card-tag">Robotics · World Robot Olympiad</span>
             <h3>Hydroponic Farm Robot</h3>
-            <p>&ldquo;Project Persephone&rdquo; — a sensor-controlled hydroponic system with a structurally analysed greenhouse, 1st place WRO Hellas, 4th place at WRO 2018 Thailand.</p>
-            <span class="project-card-link">Case study →</span>
-          </div>
-        </a>
-
-        <a href="ebec-cbec.html" class="project-card">
-          <div class="img-slot img-slot-card" role="img" aria-label="Competition prototype photo"><span>Competition prototype photo</span></div>
-          <div class="project-card-body">
-            <span class="project-card-tag">Engineering Competitions · BEST</span>
-            <h3>EBEC / CBEC Competitions</h3>
-            <p>Three results across BEST's engineering-competition series, including an autonomous firefighting prototype, BEST Chania 2025.</p>
+            <p>&ldquo;Project Persephone&rdquo; — a sensor-controlled hydroponic system with a structurally analysed greenhouse, 1st place WRO Hellas Senior Open, 4th in Senior Open at WRO 2018 Thailand.</p>
             <span class="project-card-link">Case study →</span>
           </div>
         </a>

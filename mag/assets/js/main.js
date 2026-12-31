@@ -1,5 +1,28 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// Theme toggle. With no stored choice the page follows the OS setting (pure
+// CSS, see the token blocks in style.css); a click pins the opposite of
+// whatever is showing now and remembers it for this visitor.
+const themeToggle = document.querySelector('.theme-toggle');
+if (themeToggle) {
+  const root = document.documentElement;
+  const darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const currentTheme = () => root.getAttribute('data-theme') || (darkQuery && darkQuery.matches ? 'dark' : 'light');
+  const syncLabel = () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    themeToggle.setAttribute('aria-label', `Switch to ${next} theme`);
+    themeToggle.setAttribute('title', `Switch to ${next} theme`);
+  };
+  themeToggle.addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) { /* private mode: still switches for this page */ }
+    syncLabel();
+  });
+  if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener('change', syncLabel);
+  syncLabel();
+}
+
 const navToggle = document.querySelector('.nav-toggle');
 const navMenu = document.getElementById('nav-menu');
 
@@ -140,8 +163,40 @@ if (!prefersReducedMotion) {
   counters.forEach((el) => counterObserver.observe(el));
 }
 
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// Subsystem picker (prometheus.html): progressive enhancement of a plain list of
+// panels into a tablist. Without this script every panel is simply visible.
+(function () {
+  document.querySelectorAll('[data-subsystem-picker]').forEach((picker) => {
+    const panels = Array.from(picker.querySelectorAll('.subsystem-panel'));
+    const tabs = Array.from(picker.querySelectorAll('.subsystem-tab'));
+    if (!panels.length || panels.length !== tabs.length) return;
+    const select = (i, focus) => {
+      tabs.forEach((t, k) => {
+        t.setAttribute('aria-selected', k === i ? 'true' : 'false');
+        t.tabIndex = k === i ? 0 : -1;
+      });
+      panels.forEach((p, k) => { p.hidden = k !== i; });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); select((i + 1) % n, true); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); select((i - 1 + n) % n, true); }
+        else if (e.key === 'Home') { e.preventDefault(); select(0, true); }
+        else if (e.key === 'End') { e.preventDefault(); select(n - 1, true); }
+      });
+    });
+    picker.classList.add('is-enhanced');
+    select(0);
+  });
+})();
+
+/* Installable app: register the (network-only) service worker. */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
   });
 }
