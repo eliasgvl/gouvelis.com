@@ -594,9 +594,6 @@
       press(b, function () { toggleLayer(b.getAttribute('data-layer'), b); });
     });
     var bRot = q('.fv-rot'), bRst = q('.fv-reset');
-    Array.prototype.forEach.call(root.querySelectorAll('.fv-zoom button'), function (b) {
-      press(b, function () { holdStill(); zoomBy(+b.getAttribute('data-zoom')); });
-    });
     if (bRot) press(bRot, function () {
       autoRot = !autoRot; idle = 0; bRot.setAttribute('aria-pressed', String(autoRot)); });
     if (bRst) press(bRst, function () {
