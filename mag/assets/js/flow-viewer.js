@@ -195,24 +195,73 @@
       camera.lookAt(view.tgt);
     }
     function inCtl(e) { return e.target && e.target.closest && e.target.closest('.fv-ctl'); }
+    /* Zoom and pan. One finger (or the mouse) rotates; two fingers pinch to zoom
+       and drag to move the car, so the nose and tail can be inspected too. */
+    function holdStill() {
+      autoRot = false; vAz = vPol = 0;
+      var b = q('.fv-rot'); if (b) b.setAttribute('aria-pressed', 'false');
+    }
+    function zoomBy(k) {
+      userZoomed = true;
+      view.dist = Math.min(24, Math.max(2.6, view.dist * k));
+    }
+    function pan(dx, dy) {
+      var h = stage.clientHeight || 1;
+      var wpp = 2 * Math.tan(camera.fov * Math.PI / 360) * view.dist / h;
+      var m = camera.matrixWorld.elements, t = view.tgt;
+      t.x += (-m[0] * dx + m[4] * dy) * wpp;
+      t.y += (-m[1] * dx + m[5] * dy) * wpp;
+      t.z += (-m[2] * dx + m[6] * dy) * wpp;
+      t.x = Math.max(-1.6, Math.min(1.6, t.x));
+      t.y = Math.max(0, Math.min(1.2, t.y));
+      t.z = Math.max(-1.0, Math.min(1.0, t.z));
+    }
+    var touches = {}, pinch = null;
+    function twoFingers() {
+      var k = Object.keys(touches), a = touches[k[0]], b = touches[k[1]];
+      return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    }
     stage.addEventListener('pointerdown', function (e) {
       if (inCtl(e)) return;
-      dragging = true; pid = e.pointerId; px = e.clientX; py = e.clientY; idle = 0;
-      stage.classList.add('is-drag'); stage.setPointerCapture(pid);
+      touches[e.pointerId] = { x: e.clientX, y: e.clientY };
+      stage.setPointerCapture(e.pointerId);
+      idle = 0; dragging = true; stage.classList.add('is-drag');
+      var n = Object.keys(touches).length;
+      if (n === 1) { pid = e.pointerId; px = e.clientX; py = e.clientY; }
+      else if (n === 2) { pid = null; pinch = twoFingers(); holdStill(); }
     });
     stage.addEventListener('pointermove', function (e) {
-      if (!dragging || e.pointerId !== pid) return;
+      if (!touches[e.pointerId]) return;
+      touches[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (pinch && Object.keys(touches).length >= 2) {
+        var now = twoFingers();
+        zoomBy(pinch.d / now.d);
+        setCam(); camera.updateMatrixWorld();
+        pan(now.x - pinch.x, now.y - pinch.y);
+        pinch = now;
+        return;
+      }
+      if (e.pointerId !== pid) return;
       /* inverted: dragging pulls the scene the opposite way */
       vAz -= (e.clientX - px) * 0.0026; vPol -= (e.clientY - py) * 0.0021;
       px = e.clientX; py = e.clientY;
     });
-    function endDrag() { dragging = false; stage.classList.remove('is-drag'); idle = 0; }
+    function endDrag(e) {
+      delete touches[e.pointerId];
+      pinch = null; idle = 0;
+      var k = Object.keys(touches);
+      if (k.length >= 2) pinch = twoFingers();
+      /* after a pinch the finger left behind does nothing until it is lifted */
+      if (e.pointerId === pid) pid = null;
+      if (!k.length) { dragging = false; stage.classList.remove('is-drag'); }
+    }
     stage.addEventListener('pointerup', endDrag);
     stage.addEventListener('pointercancel', endDrag);
+    stage.addEventListener('lostpointercapture', endDrag);
     stage.addEventListener('wheel', function (e) {
       if (inCtl(e)) return;
-      e.preventDefault(); userZoomed = true;
-      view.dist = Math.min(24, Math.max(2.6, view.dist * (1 + Math.sign(e.deltaY) * 0.085)));
+      e.preventDefault();
+      zoomBy(1 + Math.sign(e.deltaY) * 0.085);
     }, { passive: false });
 
     /* ---------------------------------------------------------- assets */
@@ -545,11 +594,14 @@
       press(b, function () { toggleLayer(b.getAttribute('data-layer'), b); });
     });
     var bRot = q('.fv-rot'), bRst = q('.fv-reset');
+    Array.prototype.forEach.call(root.querySelectorAll('.fv-zoom button'), function (b) {
+      press(b, function () { holdStill(); zoomBy(+b.getAttribute('data-zoom')); });
+    });
     if (bRot) press(bRot, function () {
       autoRot = !autoRot; idle = 0; bRot.setAttribute('aria-pressed', String(autoRot)); });
     if (bRst) press(bRst, function () {
       userZoomed = false; view.az = home.az; view.pol = home.pol;
-      view.dist = home.dist; vAz = vPol = 0; idle = 0; });
+      view.dist = home.dist; view.tgt.set(0, CFG.targetY, 0); vAz = vPol = 0; idle = 0; });
 
     loadAsset('core.json', function (f) {
       if (elBar) elBar.style.width = (f * 100).toFixed(0) + '%';
