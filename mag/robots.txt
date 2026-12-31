@@ -1,0 +1,35 @@
+# NOTE: crawlers only read robots.txt at the domain root (gouvelis.com/robots.txt), never at
+# /mag/robots.txt. This copy is the source for the rules the root file must carry; the
+# Sitemap line below points at the /mag/ sitemap. llms.txt is likewise expected at the root
+# (gouvelis.com/llms.txt) as a pointer to /mag/llms.txt.
+
+User-agent: *
+Allow: /
+
+# AI answer-engine / assistant crawlers — crawling is allowed here. The HTML
+# pages currently request no indexing; see the launch-gate note in src/partials/head.html.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://gouvelis.com/mag/sitemap.xml

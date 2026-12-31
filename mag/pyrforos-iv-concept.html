@@ -4,17 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PYRFOROS IV Concept & Architecture, Michail-Angelos Gkouvelis</title>
-<meta name="description" content="How PYRFOROS IV's form was derived from a point-mass lap-simulation energy budget before the detailed geometry was defined: the loss-mechanism split, the enclosed-wheel packaging decision, and the four architecture changes it produced.">
+<meta name="description" content="How PYRFOROS IV's requirements, early concept decisions and team workload were set before detailed design: a lap-simulation energy budget, a 3-DoF corner-load model, enclosed-wheel packaging and four architecture changes.">
 <meta name="author" content="Michail-Angelos Gkouvelis">
 
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="canonical" href="https://gouvelis.com/mag/pyrforos-iv-concept.html">
 
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="PYRFOROS IV Concept & Architecture, Michail-Angelos Gkouvelis">
-<meta property="og:description" content="How PYRFOROS IV's form was derived from a point-mass lap-simulation energy budget before the detailed geometry was defined: the loss-mechanism split, the enclosed-wheel packaging decision, and the four architecture changes it produced.">
+<meta property="og:description" content="How PYRFOROS IV's requirements, early concept decisions and team workload were set before detailed design: a lap-simulation energy budget, a 3-DoF corner-load model, enclosed-wheel packaging and four architecture changes.">
 <meta property="og:image" content="https://gouvelis.com/mag/assets/img/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,16 +29,15 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PYRFOROS IV Concept & Architecture, Michail-Angelos Gkouvelis">
-<meta name="twitter:description" content="How PYRFOROS IV's form was derived from a point-mass lap-simulation energy budget before the detailed geometry was defined: the loss-mechanism split, the enclosed-wheel packaging decision, and the four architecture changes it produced.">
+<meta name="twitter:description" content="How PYRFOROS IV's requirements, early concept decisions and team workload were set before detailed design: a lap-simulation energy budget, a 3-DoF corner-load model, enclosed-wheel packaging and four architecture changes.">
 <meta name="twitter:image" content="https://gouvelis.com/mag/assets/img/og-cover.jpg">
 <meta name="twitter:image:alt" content="Michail-Angelos Gkouvelis, Head of Mechanical Engineering, Prometheus Eco Racing (NTUA)">
 
 <link rel="icon" type="image/png" href="assets/img/logo.png">
 <link rel="apple-touch-icon" href="assets/img/logo.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 
 </head>
@@ -52,6 +55,10 @@
     </a>
 
     <nav class="site-nav" aria-label="Primary">
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
         <span></span><span></span><span></span>
       </button>
@@ -70,9 +77,9 @@
     <div class="container" data-reveal>
       <p class="case-eyebrow"><a href="prometheus.html" class="case-eyebrow-link">Prometheus Eco Racing</a> / PYRFOROS IV concept phase &middot; NTUA</p>
       <h1 class="case-title case-title-sm">Concept &amp; Architecture<span class="dot">.</span></h1>
-      <p class="case-lede">PYRFOROS IV was governed by one rule before a single surface was drawn: every visible surface must earn its place by reducing energy consumption. A point-mass lap-simulation model, configured from the competition circuit&rsquo;s geometry and elevation profile, produced an energy loss budget first. The geometry, the architecture and the four decisions below all trace back to that budget.</p>
+      <p class="case-lede">Concept &amp; architecture is the work done on the whole car before detailed design began, not only its exterior. It found the design requirements, took the early concept decisions on powertrain, suspension, chassis and wheel packaging, and worked out how the team&rsquo;s time and resources should be spread across the subsystems. A point-mass lap simulation ranked where the energy goes, and a three-degree-of-freedom (3-DoF) vehicle model estimated the loads at the corners of the car.</p>
       <img src="assets/img/pyrforos-iv-concept-hero.jpg" alt="Three CAD renders of the PYRFOROS IV exterior at design iterations V1, V3 and V7, shown in sequence, progressively tapering from a rounded initial form to a longer, more enclosed fastback silhouette" class="case-photo case-photo-uncropped" width="1500" height="366" loading="eager" fetchpriority="high" decoding="async">
-      <p class="fig-caption">FIG. 01 &middot; Exterior form at V1, V3 and V7, the same closed-loop CFD iteration that produced the frozen geometry on the <a href="pyrforos-iv.html">PYRFOROS IV case study</a></p>
+      <p class="fig-caption">FIG. 01 &middot; Exterior form at V1, V3 and V7, the same closed-loop computational fluid dynamics (CFD) iteration that produced the frozen geometry on the <a href="aerodynamics.html">aerodynamics case study</a></p>
     </div>
 
     <div class="case-stat-bar">
@@ -101,17 +108,20 @@
     <div class="container" data-reveal>
       <div class="case-section-head">
         <span class="case-number">01</span>
-        <h2 class="section-title">The energy budget, before any geometry</h2>
+        <h2 class="section-title">What the concept phase had to settle</h2>
       </div>
       <div class="case-cols">
         <div class="case-prose">
-          <p>Before a surface existed, the team built a point-mass lap-simulation model and evaluated an 80 kg target vehicle as a coupled system of aerodynamic, mass-dependent and powertrain energy losses across a full lap velocity profile. The model returned an unambiguous hierarchy: aerodynamic drag at 48% of total lap energy, rolling resistance from mass at 26%, powertrain and parasitic losses at 16%, low-voltage systems at 10%. Those are outputs for one modelled scenario on initial aerodynamic and rolling-resistance inputs, against the 80&nbsp;kg vehicle target, not fixed fractions of every lap.</p>
-          <p>That hierarchy, not a styling brief, is why the exterior was treated as the primary efficiency lever and the structure was addressed systemically rather than reinforced piecemeal. The full aerodynamic programme that followed from the 48% figure is on the <a href="aerodynamics.html">aerodynamics case study</a>; the structural response to the 26% figure is on the <a href="monocoque.html">monocoque case study</a>.</p>
+          <p>A clean-sheet car has a lot of open questions and a fixed amount of time and people. The concept phase answered three of them before any detailed geometry existed, so that every subsystem could then be designed in parallel against the same numbers instead of waiting on a frozen shape.</p>
         </div>
-        <figure class="case-figure">
-          <img src="assets/img/pyrforos-iv-lap-energy-loss.png" alt="Line chart of simulated power consumption across six loss mechanisms over one lap of the competition circuit, plotted against distance, with drag and slope losses dominating the largest swings" class="case-photo img-slot-case-detail" width="1150" height="708" loading="lazy" decoding="async">
-          <figcaption>FIG. 02 &middot; Simulated power consumption by loss mechanism, one lap, 80 kg target</figcaption>
-        </figure>
+        <div class="case-scope-card">
+          <span class="case-scope-label">Three jobs, in order</span>
+          <ul class="case-scope-list">
+            <li><strong>Design requirements:</strong> targets for the whole vehicle, taken from the circuit and from what the leading cars at previous competitions achieved.</li>
+            <li><strong>Early concept decisions:</strong> powertrain, suspension, chassis and wheel configuration, each argued as a share of lap energy.</li>
+            <li><strong>Where the effort goes:</strong> team time and resources spread across the subsystems in proportion to what each can win.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -120,10 +130,21 @@
     <div class="container" data-reveal>
       <div class="case-section-head">
         <span class="case-number">02</span>
-        <h2 class="section-title">The circuit set the boundary condition</h2>
+        <h2 class="section-title">The energy budget, before any geometry</h2>
       </div>
-      <div class="case-prose">
-        <p>The lap-simulation model was not run against a generic drive cycle. It was configured from the competition circuit itself: corner radii and elevation gradient fed the velocity profile and force inputs directly, rather than being approximated. FIG. 03 is that circuit, coloured by slope; the tight, undulating loop it shows is the boundary condition every downstream target in Section 1 was checked against.</p>
+      <div class="case-cols">
+        <div class="case-prose">
+          
+          <p>The lap-simulation model was fed with the characteristics of top cars across several previous competitions and a sensitivity analysis around them, and it was configured from the competition circuit itself: corner radii and elevation gradient set the velocity profile directly, rather than being approximated from a generic drive cycle. An 80&nbsp;kg target vehicle was then evaluated as a coupled system of aerodynamic, mass-dependent and powertrain energy losses across a full lap.</p>
+          <p>The ranking in the figures above is the model&rsquo;s answer: aerodynamic drag first, mass second. Those are outputs for one modelled scenario on initial aerodynamic and rolling-resistance inputs, not fixed fractions of every lap, but the order is what mattered. It is why the exterior was treated as the primary efficiency lever and the structure was addressed systemically rather than reinforced piecemeal. The aerodynamic programme that followed is on the <a href="aerodynamics.html">aerodynamics case study</a>; the structural response is on the <a href="monocoque.html">monocoque case study</a>.</p>
+        </div>
+        <figure class="case-figure">
+          <img src="assets/img/pyrforos-iv-lap-energy-loss.png" alt="Line chart of simulated power consumption across six loss mechanisms over one lap of the competition circuit, plotted against distance, with drag and slope losses dominating the largest swings" class="case-photo img-slot-case-detail" width="1150" height="708" loading="lazy" decoding="async">
+          <figcaption>FIG. 02 &middot; Simulated power consumption by loss mechanism, one lap, 80 kg target</figcaption>
+        </figure>
+      </div>
+      <div class="case-prose" style="margin-top:40px">
+        <p>FIG. 03 is the circuit, coloured by slope. The tight, undulating loop it shows is the boundary condition every downstream target was checked against.</p>
       </div>
       <figure class="case-figure">
         <img src="assets/img/pyrforos-iv-track-map.png" alt="Slope-coloured track map of the competition circuit plotted in geographical coordinates, a tight undulating loop running from dark blue through green and orange to red, with the starting point marked" class="case-photo case-photo-uncropped" width="1100" height="599" loading="lazy" decoding="async">
@@ -136,6 +157,21 @@
     <div class="container" data-reveal>
       <div class="case-section-head">
         <span class="case-number">03</span>
+        <h2 class="section-title">Corner loads for the structure</h2>
+      </div>
+      <div class="case-cols case-cols-wide">
+        <div class="case-prose">
+          <p>The lap simulation says nothing about load transfer or handling, so a second model did. A 3-DoF planar vehicle model, built on the same parameter set as the lap simulation so that a change to mass or tyre data reached both, estimated the loads acting at each corner of the car through the circuit&rsquo;s turns.</p>
+          <p>Those corner loads were then used as design inputs for the car&rsquo;s structure, in place of assumed values, and they are where the load cases on the <a href="monocoque.html">monocoque case study</a> start.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section case-section">
+    <div class="container" data-reveal>
+      <div class="case-section-head">
+        <span class="case-number">04</span>
         <h2 class="section-title">Regulated packaging as a design generator</h2>
       </div>
       <div class="case-cols">
@@ -159,30 +195,39 @@
   <section class="section case-section case-section-last">
     <div class="container" data-reveal>
       <div class="case-section-head">
-        <span class="case-number">04</span>
+        <span class="case-number">05</span>
         <h2 class="section-title">Four decisions, closed before manufacture</h2>
       </div>
       <div class="case-cols case-cols-wide">
         <div class="case-prose">
-          <p>Before committing PYRFOROS IV to manufacture, the team ran a structured root-cause analysis of the previous car, a steel-spaceframe platform with a non-structural fairing, and produced the engineering case for four architecture changes. Each carries a stated rationale tied to the energy budget above; the analysis and test evidence behind them is in the linked subsystem studies.</p>
+          <p>Before committing PYRFOROS IV to manufacture, the team ran a structured root-cause analysis of the previous car, a steel-spaceframe platform with a non-structural fairing, and produced the engineering case for four architecture changes. Each carries a stated rationale tied to the energy budget; the analysis and test evidence behind them is in the linked subsystem studies.</p>
         </div>
       </div>
-      <div class="case-table-wrap">
-        <table class="case-table">
-          <thead>
-            <tr><th scope="col">Parameter</th><th scope="col">PYRFOROS III</th><th scope="col">PYRFOROS IV</th><th scope="col">Rationale</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Chassis architecture</td><td>Steel spaceframe</td><td>Integrated CFRP monocoque</td><td>Consolidated structural and aerodynamic functions into one shell, eliminating redundant load paths.</td></tr>
-            <tr><td>Suspension system</td><td>Rigid, un-sprung</td><td>Double-wishbone front, trailing-arm rear</td><td>Isolated road-shock energy before it reached the chassis, enabling a lighter, down-gauged layup.</td></tr>
-            <tr><td>Wheel configuration</td><td>Exposed, outboard</td><td>Fully enclosed within body blisters</td><td>Enclosed wheels still account for 40.3% of residual drag even concealed; exposed wheels would have raised total drag substantially further.</td></tr>
-            <tr><td>Drivetrain coupling</td><td>Direct axle</td><td>6:1 belt transmission</td><td>The reduction ratio was selected by overlaying the motor's efficiency map on the lap-simulation velocity profile, sizing a smaller motor and cutting a reported 20 kg from powertrain mass against the previous generation.</td></tr>
-          </tbody>
-        </table>
+      <div class="decision-list">
+        <article class="decision">
+          <h3>Chassis architecture</h3>
+          <div class="decision-change"><span class="decision-from">Steel spaceframe</span><span class="decision-arrow">&rarr;</span><span class="decision-to">Integrated carbon-fibre-reinforced polymer (CFRP) monocoque</span></div>
+          <p>Consolidated structural and aerodynamic functions into one shell, eliminating redundant load paths.</p>
+        </article>
+        <article class="decision">
+          <h3>Suspension system</h3>
+          <div class="decision-change"><span class="decision-from">Rigid, un-sprung</span><span class="decision-arrow">&rarr;</span><span class="decision-to">Double-wishbone front, trailing-arm rear</span></div>
+          <p>Isolated road-shock energy before it reached the chassis, enabling a lighter, down-gauged layup.</p>
+        </article>
+        <article class="decision">
+          <h3>Wheel configuration</h3>
+          <div class="decision-change"><span class="decision-from">Exposed, outboard</span><span class="decision-arrow">&rarr;</span><span class="decision-to">Fully enclosed within body blisters</span></div>
+          <p>Enclosed wheels still account for 40.3% of residual drag even concealed; exposed wheels would have raised total drag substantially further.</p>
+        </article>
+        <article class="decision">
+          <h3>Drivetrain coupling</h3>
+          <div class="decision-change"><span class="decision-from">Direct axle</span><span class="decision-arrow">&rarr;</span><span class="decision-to">6:1 belt transmission</span></div>
+          <p>The reduction ratio was selected by overlaying the motor's efficiency map on the lap-simulation velocity profile, sizing a smaller motor and cutting a reported 20 kg from powertrain mass against the previous generation.</p>
+        </article>
       </div>
       <p class="sweep-axis-caption">Source: VDA technical submission, Table 4 (Engineering parameter evolution, PIII vs. PIV) and the belt-drive ratio selection note in the same section.</p>
       <nav class="case-nav" aria-label="Case study navigation">
-        <a href="pyrforos-iv.html" class="case-nav-back">&larr; PYRFOROS IV</a>
+        <a href="prometheus.html" class="case-nav-back">&larr; Prometheus Eco Racing</a>
         <a href="monocoque.html" class="case-nav-next">Next: Monocoque &amp; composites &rarr;</a>
       </nav>
     </div>

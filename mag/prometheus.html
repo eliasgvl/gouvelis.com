@@ -8,7 +8,11 @@
 <meta name="author" content="Michail-Angelos Gkouvelis">
 
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="canonical" href="https://gouvelis.com/mag/prometheus.html">
 
 
@@ -32,9 +36,8 @@
 <link rel="icon" type="image/png" href="assets/img/logo.png">
 <link rel="apple-touch-icon" href="assets/img/logo.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 
 </head>
@@ -52,6 +55,10 @@
     </a>
 
     <nav class="site-nav" aria-label="Primary">
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
         <span></span><span></span><span></span>
       </button>
@@ -69,8 +76,8 @@
     <div class="container" data-reveal>
       <p class="case-eyebrow">Prometheus Eco Racing &mdash; NTUA / Team page</p>
       <h1 class="case-title">Prometheus Eco Racing<span class="dot">.</span></h1>
-      <p class="case-lede">Battery Electric Urban Concept prototype for the Shell Eco-marathon, built by Prometheus Eco Racing at the National Technical University of Athens. I joined in September 2025 as Head of Mechanical Engineering, leading mechanical development across all nine subsystems of <a href="pyrforos-iv.html">PYRFOROS IV</a>, the team's fourth-generation car, two of them shared with teammates.</p>
-      <img src="assets/img/pyrforos-iv-cornering.jpg" alt="PYRFOROS IV cornering on track, race number 717, leaning into a left-hand turn with the driver visible through the canopy" class="case-photo case-photo-case" width="1200" height="1800" loading="eager" fetchpriority="high" decoding="async">
+      <p class="case-lede">Battery Electric Urban Concept prototype for the Shell Eco-marathon, built by Prometheus Eco Racing at the National Technical University of Athens. I joined in September 2025 as Head of Mechanical Engineering, leading mechanical development across all nine subsystems of PYRFOROS IV, the team's fourth-generation car.</p>
+      <img src="assets/img/pyrforos-iv-profile-hero.jpg" alt="PYRFOROS IV in side profile at speed on track, race number 717, the driver visible through the canopy" class="case-photo case-photo-case" width="1600" height="619" loading="eager" fetchpriority="high" decoding="async">
       <p class="fig-caption">FIG. 01 &mdash; PYRFOROS IV on track, Shell Eco-marathon Europe 2026</p>
       <p class="case-links">
         <a href="http://prometheus.ntua.gr/" target="_blank" rel="noopener">Team website</a> &middot;
@@ -100,39 +107,75 @@
     <div class="container" data-reveal>
       <div class="case-section-head">
         <span class="case-number">01</span>
-        <h2 class="section-title">Role and ownership</h2>
+        <h2 class="section-title">The brief and my role</h2>
       </div>
       <div class="case-cols">
         <div class="case-prose">
-          <p>Prometheus Eco Racing is NTUA's Shell Eco-marathon team, competing in the Battery Electric Urban Concept class. PYRFOROS IV is its fourth-generation car and the first I worked on: a clean-sheet platform rather than a revision of the one before it.</p>
-          <p>As Head of Mechanical Engineering I own every mechanical subsystem on the car &mdash; nine of them: aerodynamics, monocoque, suspension, steering, brakes, transmission, motor, wheels and ergonomics. Two of those I share, and the next paragraphs say exactly how.</p>
-          <p>The design was driven by lap simulation rather than by intuition: 48% of lap energy went to aerodynamic drag and 26% to rolling resistance and mass, which is what put aerodynamics and kerb mass at the top of the list. The <a href="pyrforos-iv.html">PYRFOROS IV case study</a> carries the full development narrative and the generational comparison; <a href="monocoque.html">monocoque</a>, <a href="aerodynamics.html">aerodynamics</a> and <a href="suspension.html">suspension</a> each have a case study of their own.</p>
+          <p>Prometheus Eco Racing is NTUA's Shell Eco-marathon team, competing in the Battery Electric Urban Concept class. Prometheus approached me to develop the fourth-generation car: a clean-sheet platform rather than a revision of the one before it, and the first I worked on with the team.</p>
+          <p>The problem was efficiency. The previous car, PYRFOROS III, had reached 80.41&nbsp;km/kWh, and a better result needed a different car rather than a tuned one. There was one six-month programme to build it, with an eight-person team, three of them on the mechanical side.</p>
+          <p>My plan was to set the targets before drawing anything. A lap-simulation energy budget would rank where the energy goes and which subsystems deserved the effort, and each of the nine mechanical subsystems I led would then work to a target taken from it, in parallel rather than in sequence. The goal was the most kilometres out of every kilowatt-hour; the <a href="pyrforos-iv-concept.html">concept &amp; architecture case study</a> covers the method, and section 02 the result.</p>
         </div>
-        <div class="case-scope-card">
-          <span class="case-scope-label">Scope of my work</span>
-          <ul class="case-scope-list">
-            <li>Aerodynamics &amp; CFD</li>
-            <li>CFRP monocoque</li>
-            <li>Suspension</li>
-            <li>Steering &mdash; shared, see below</li>
-            <li>Brakes</li>
-            <li>Transmission &mdash; shared, see below</li>
-            <li>Motor, mechanical design</li>
-            <li>Wheels</li>
-            <li>Ergonomics &amp; packaging</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="case-cols case-cols-reverse">
         <figure class="case-figure">
           <img src="assets/img/pyrforos-iv-static-reveal.jpg" alt="PYRFOROS IV in full side profile with team livery and sponsor branding, photographed at a static reveal" class="case-photo img-slot-case-detail" width="1006" height="582" loading="lazy" decoding="async">
           <figcaption>FIG. 02 &mdash; PYRFOROS IV at the static reveal</figcaption>
         </figure>
-        <div class="case-prose">
-          <p><strong>Steering.</strong> I guided the design and the working principle. A teammate did the calculations that achieve Ackermann steering, and packaged the linkage inside the body.</p>
-          <p><strong>Transmission.</strong> I did the system architecture, the generative-design study of the motor mount and of the large driven pulley, and I reverse-engineered the GT3 tooth profile from patents and published literature &mdash; the profile, not the belt system, and not against a supplier's own data. A teammate did the force calculations. The motor that drives it is scoped separately again: I did the mechanical design, the electrical group carried the electromagnetic and controller side, and the <a href="pyrforos-motor.html">motor case study</a> sets out that split.</p>
-          <p>Those two attributions are the reason the other seven are worth anything. Brakes and ergonomics I owned outright, but neither has published source material behind it yet, so they appear here as scope and nowhere else as numbers.</p>
+      </div>
+
+      <div class="subsystem-picker" data-subsystem-picker>
+        <span class="case-scope-label">Subsystems I lead &mdash; select one</span>
+        <div class="subsystem-tabs" role="tablist" aria-label="PYRFOROS IV subsystems">
+          <button type="button" class="subsystem-tab" role="tab" aria-selected="true">Aerodynamics</button>
+          <button type="button" class="subsystem-tab" role="tab" aria-selected="false">Monocoque</button>
+          <button type="button" class="subsystem-tab" role="tab" aria-selected="false">Suspension</button>
+          <button type="button" class="subsystem-tab" role="tab" aria-selected="false">Steering</button>
+          <button type="button" class="subsystem-tab" role="tab" aria-selected="false">Brakes</button>
+          <button type="button" class="subsystem-tab" role="tab" aria-selected="false">Transmission</button>
+          <button type="button" class="subsystem-tab" role="tab" aria-selected="false">Motor</button>
+          <button type="button" class="subsystem-tab" role="tab" aria-selected="false">Wheels</button>
+          <button type="button" class="subsystem-tab" role="tab" aria-selected="false">Ergonomics</button>
+        </div>
+        <div class="subsystem-panel" role="tabpanel">
+          <h3>Aerodynamics</h3>
+          <p>Exterior form and the computational fluid dynamics (CFD) iteration that froze it.</p>
+          <a href="aerodynamics.html" class="subsystem-link">Aerodynamics case study &rarr;</a>
+        </div>
+        <div class="subsystem-panel" role="tabpanel">
+          <h3>Monocoque</h3>
+          <p>The load-bearing carbon-fibre-reinforced polymer (CFRP) shell, validated by finite element analysis (FEA).</p>
+          <a href="monocoque.html" class="subsystem-link">Monocoque case study &rarr;</a>
+        </div>
+        <div class="subsystem-panel" role="tabpanel">
+          <h3>Suspension</h3>
+          <p>Double-wishbone front and trailing-arm rear, with FEA validation and vehicle-dynamics tuning.</p>
+          <a href="suspension.html" class="subsystem-link">Suspension case study &rarr;</a>
+        </div>
+        <div class="subsystem-panel" role="tabpanel">
+          <h3>Steering</h3>
+          <p>Steering architecture and working principle, covered with the suspension.</p>
+          <a href="suspension.html" class="subsystem-link">Suspension &amp; steering case study &rarr;</a>
+        </div>
+        <div class="subsystem-panel" role="tabpanel">
+          <h3>Brakes</h3>
+          <p>Friction braking for full stops, with routine deceleration handled by regenerative braking. No case study published yet.</p>
+        </div>
+        <div class="subsystem-panel" role="tabpanel">
+          <h3>Transmission</h3>
+          <p>The 6:1 belt transmission: system architecture.</p>
+          <a href="pyrforos-motor.html" class="subsystem-link">Motor &amp; drivetrain case study &rarr;</a>
+        </div>
+        <div class="subsystem-panel" role="tabpanel">
+          <h3>Motor</h3>
+          <p>Mechanical design of the in-house drive motor.</p>
+          <a href="pyrforos-motor.html" class="subsystem-link">Motor &amp; drivetrain case study &rarr;</a>
+        </div>
+        <div class="subsystem-panel" role="tabpanel">
+          <h3>Wheels</h3>
+          <p>In-house carbon-fibre wheels with a one-piece rim.</p>
+          <a href="cfrp-wheel.html" class="subsystem-link">Wheel case study &rarr;</a>
+        </div>
+        <div class="subsystem-panel" role="tabpanel">
+          <h3>Ergonomics</h3>
+          <p>Driver-first cockpit layout and packaging, including a custom steering wheel. No case study published yet.</p>
         </div>
       </div>
     </div>
@@ -142,6 +185,126 @@
     <div class="container" data-reveal>
       <div class="case-section-head">
         <span class="case-number">02</span>
+        <h2 class="section-title">The car: PYRFOROS IV</h2>
+      </div>
+      <div class="case-cols case-cols-reverse">
+        <figure class="case-figure">
+          <img src="assets/img/pyrforos-iv-trackside.jpg" alt="PYRFOROS IV on track at Shell Eco-marathon Europe 2026, race number 717" class="case-photo img-slot-case-detail" width="1800" height="1200" loading="lazy" decoding="async">
+          <figcaption>FIG. 03 &mdash; PYRFOROS IV &middot; Shell Eco-marathon Europe 2026</figcaption>
+        </figure>
+        <div class="case-prose">
+          <p>PYRFOROS IV is the car that plan produced, and the one that raced at Shell Eco-marathon Europe 2026. The efficiency record below is the team's own; the comparison after it sets the car against PYRFOROS III on measured mass, reported competition efficiency and CFD-predicted aerodynamics.</p>
+        </div>
+      </div>
+      <figure class="trend-figure">
+        <svg class="trend-chart" viewBox="0 0 760 340" role="img" aria-label="Line chart of Prometheus Eco Racing's best efficiency at Shell Eco-marathon Europe: 42.0 kilometres per kilowatt-hour in 2023, 80.41 in 2025 with PYRFOROS III, and 201.97 in 2026 with PYRFOROS IV. The PYRFOROS III and PYRFOROS IV seasons are shaded.">
+          <rect class="trend-band" x="395" y="30" width="167.5" height="260"></rect>
+          <rect class="trend-band trend-band-iv" x="562.5" y="30" width="167.5" height="260"></rect>
+          <text class="trend-band-label" x="478.75" y="48" text-anchor="middle"><tspan class="trend-band-prefix">PYRFOROS </tspan>III</text>
+          <text class="trend-band-label" x="646.25" y="48" text-anchor="middle"><tspan class="trend-band-prefix">PYRFOROS </tspan>IV</text>
+          <line class="trend-grid" x1="60" y1="241.9" x2="730" y2="241.9"></line>
+          <line class="trend-grid" x1="60" y1="193.8" x2="730" y2="193.8"></line>
+          <line class="trend-grid" x1="60" y1="145.7" x2="730" y2="145.7"></line>
+          <line class="trend-grid" x1="60" y1="97.7" x2="730" y2="97.7"></line>
+          <line class="trend-axis" x1="60" y1="290" x2="730" y2="290"></line>
+          <text class="trend-tick" x="52" y="294" text-anchor="end">0</text>
+          <text class="trend-tick trend-mid" x="52" y="246" text-anchor="end">50</text>
+          <text class="trend-tick" x="52" y="198" text-anchor="end">100</text>
+          <text class="trend-tick trend-mid" x="52" y="150" text-anchor="end">150</text>
+          <text class="trend-tick" x="52" y="102" text-anchor="end">200</text>
+          <text class="trend-tick" x="60" y="20">km/kWh</text>
+          <polyline class="trend-line-gap" points="143.75,249.6 478.75,212.7"></polyline>
+          <polyline class="trend-line" points="478.75,212.7 646.25,95.8"></polyline>
+          <circle class="trend-dot" cx="143.75" cy="249.6" r="6"></circle>
+          <circle class="trend-dot" cx="478.75" cy="212.7" r="6"></circle>
+          <circle class="trend-dot trend-dot-final" cx="646.25" cy="95.8" r="6"></circle>
+          <text class="trend-value" x="143.75" y="233" text-anchor="middle">42.0</text>
+          <text class="trend-value" x="478.75" y="196" text-anchor="middle">80.41</text>
+          <text class="trend-value" x="646.25" y="79" text-anchor="middle">201.97</text>
+          <text class="trend-tick trend-year" x="143.75" y="310" text-anchor="middle">2023</text>
+          <text class="trend-tick trend-year" x="311.25" y="310" text-anchor="middle">2024</text>
+          <text class="trend-tick trend-year" x="478.75" y="310" text-anchor="middle">2025</text>
+          <text class="trend-tick trend-year" x="646.25" y="310" text-anchor="middle">2026</text>
+          <text class="trend-sub" x="143.75" y="326" text-anchor="middle">car 724</text>
+          <text class="trend-sub" x="311.25" y="326" text-anchor="middle">no result</text>
+          <text class="trend-sub" x="478.75" y="326" text-anchor="middle">car 718</text>
+          <text class="trend-sub" x="646.25" y="326" text-anchor="middle">car 717</text>
+        </svg>
+        <figcaption class="fig-caption">FIG. 04 &mdash; Best valid run per season, Prometheus Eco Racing, Urban Concept Battery-Electric, Shell Eco-marathon Europe official results. The 2023 car is the generation before PYRFOROS III; the team has no result in 2024.</figcaption>
+      </figure>
+      <div class="compare-legend">
+        <span class="compare-legend-item"><span class="compare-legend-dot compare-legend-dot-before"></span>PYRFOROS III</span>
+        <span class="compare-legend-item"><span class="compare-legend-dot compare-legend-dot-after"></span>PYRFOROS IV</span>
+      </div>
+      <div class="compare-grid" data-stagger>
+        <div class="compare-tile">
+          <span class="compare-label">Kerb mass</span>
+          <svg class="compare-chart" viewBox="0 0 240 36" role="img" aria-hidden="true">
+            <line class="compare-track" x1="10" y1="18" x2="230" y2="18" vector-effect="non-scaling-stroke"></line>
+            <line class="compare-connector" x1="133.1" y1="18" x2="210" y2="18" vector-effect="non-scaling-stroke"></line>
+            <circle class="compare-dot compare-dot-before" cx="210" cy="18" r="5.5"></circle>
+            <circle class="compare-dot compare-dot-after" cx="133.1" cy="18" r="5.5"></circle>
+          </svg>
+          <div class="compare-values">
+            <span class="compare-value-before">130 kg</span>
+            <span class="compare-arrow">&rarr;</span>
+            <span class="compare-value-after">80 kg</span>
+            <span class="compare-delta">&minus;38%</span>
+          </div>
+        </div>
+        <div class="compare-tile">
+          <span class="compare-label">Drag coefficient (C<sub>d</sub>)</span>
+          <svg class="compare-chart" viewBox="0 0 240 36" role="img" aria-hidden="true">
+            <line class="compare-track" x1="10" y1="18" x2="230" y2="18" vector-effect="non-scaling-stroke"></line>
+            <line class="compare-connector" x1="84.2" y1="18" x2="210" y2="18" vector-effect="non-scaling-stroke"></line>
+            <circle class="compare-dot compare-dot-before" cx="210" cy="18" r="5.5"></circle>
+            <circle class="compare-dot compare-dot-after" cx="84.2" cy="18" r="5.5"></circle>
+          </svg>
+          <div class="compare-values">
+            <span class="compare-value-before">0.299</span>
+            <span class="compare-arrow">&rarr;</span>
+            <span class="compare-value-after">0.111</span>
+            <span class="compare-delta">&minus;63%</span>
+          </div>
+        </div>
+        <div class="compare-tile">
+          <span class="compare-label">Drag area (C<sub>d</sub>A<sub>f</sub>)</span>
+          <svg class="compare-chart" viewBox="0 0 240 36" role="img" aria-hidden="true">
+            <line class="compare-track" x1="10" y1="18" x2="230" y2="18" vector-effect="non-scaling-stroke"></line>
+            <line class="compare-connector" x1="67.1" y1="18" x2="210" y2="18" vector-effect="non-scaling-stroke"></line>
+            <circle class="compare-dot compare-dot-before" cx="210" cy="18" r="5.5"></circle>
+            <circle class="compare-dot compare-dot-after" cx="67.1" cy="18" r="5.5"></circle>
+          </svg>
+          <div class="compare-values">
+            <span class="compare-value-before">0.343 m&sup2;</span>
+            <span class="compare-arrow">&rarr;</span>
+            <span class="compare-value-after">0.098 m&sup2;</span>
+            <span class="compare-delta">&minus;71%</span>
+          </div>
+        </div>
+        <div class="compare-tile">
+          <span class="compare-label">Aero power @ 35 km/h</span>
+          <svg class="compare-chart" viewBox="0 0 240 36" role="img" aria-hidden="true">
+            <line class="compare-track" x1="10" y1="18" x2="230" y2="18" vector-effect="non-scaling-stroke"></line>
+            <line class="compare-connector" x1="67.2" y1="18" x2="210" y2="18" vector-effect="non-scaling-stroke"></line>
+            <circle class="compare-dot compare-dot-before" cx="210" cy="18" r="5.5"></circle>
+            <circle class="compare-dot compare-dot-after" cx="67.2" cy="18" r="5.5"></circle>
+          </svg>
+          <div class="compare-values">
+            <span class="compare-value-before">~193 W</span>
+            <span class="compare-arrow">&rarr;</span>
+            <span class="compare-value-after">55.2 W</span>
+            <span class="compare-delta">&minus;71%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section case-section">
+    <div class="container" data-reveal>
+      <div class="case-section-head">
+        <span class="case-number">03</span>
         <h2 class="section-title">Competition results</h2>
       </div>
       <div class="result-cards" data-stagger>
@@ -150,8 +313,17 @@
           <p class="result-card-value"><span data-count="7" data-decimals="0">7</span><span class="unit unit-accent">th</span> <span class="unit">in class</span></p>
         </div>
         <div class="result-card">
+          <span class="result-card-label">Efficiency</span>
+          <p class="result-card-value">~<span data-count="202" data-decimals="0">202</span> <span class="unit">km/kWh</span></p>
+        </div>
+        <div class="result-card result-card-highlight">
           <span class="result-card-label">Shell Eco-marathon Europe 2026</span>
           <p class="result-card-value result-card-value-sm">Vehicle Design Award &middot; winner</p>
+        </div>
+      </div>
+      <div class="case-cols case-cols-wide">
+        <div class="case-prose">
+          <p><strong>About the Vehicle Design Award.</strong> It is one of Shell Eco-marathon's off-track awards, and it is not given for efficiency or speed. It rewards the most original and coherent vehicle in its category, judged on aesthetics, ergonomics, technical feasibility, choice of materials and circular-economy thinking, with all five weighed in the decision. Entry is voluntary, through a written technical submission, and the team must also have a valid on-track result. PYRFOROS IV's submission is the 15-page document listed under <a href="index.html#publications">publications</a>.</p>
         </div>
       </div>
     </div>
@@ -160,40 +332,40 @@
   <section class="section case-section case-section-last">
     <div class="container" data-reveal>
       <div class="case-section-head">
-        <span class="case-number">03</span>
+        <span class="case-number">04</span>
         <h2 class="section-title">Projects</h2>
       </div>
       <div class="project-card-grid" data-stagger>
         
         <a href="pyrforos-iv-concept.html" class="project-card">
-          <img src="assets/img/pyrforos-iv-concept-card.jpg" alt="CAD render of the PYRFOROS IV exterior form at design iteration V3, a rounded enclosed-wheel fastback shape" class="case-photo img-slot-card" width="748" height="380" loading="lazy" decoding="async">
+          <img src="assets/img/pyrforos-iv-concept-card.jpg" alt="Render of the PYRFOROS IV carbon-fibre body in three-quarter view, enclosed wheels under a rounded fastback with a bubble canopy" class="case-photo img-slot-card" width="748" height="380" loading="lazy" decoding="async">
           <div class="project-card-body">
             <span class="project-card-tag">Concept · Architecture</span>
             <h3>Concept &amp; Architecture</h3>
-            <p>A point-mass lap-simulation energy budget, 48% drag and 26% mass, run before the detailed geometry was defined &mdash; the enclosed-wheel packaging decision and the four architecture changes it produced.</p>
+            <p>The requirements, early concept decisions and team workload for the whole car &mdash; a lap-simulation energy budget, a 3-DoF corner-load model for the structure, the enclosed-wheel packaging decision and four architecture changes.</p>
             <span class="project-card-link">Case study →</span>
           </div>
         </a>
         <a href="monocoque.html" class="project-card">
-          <img src="assets/img/pyrforos-iv-cfrp-rve-model.png" alt="Micromechanical stress plot of the carbon-fibre representative volume element, the woven tows contoured from blue through green to red" class="case-photo img-slot-card" width="1500" height="540" loading="lazy" decoding="async">
+          <img src="assets/img/pyrforos-iv-monocoque-card.jpg" alt="The bare carbon-fibre monocoque shell on a workshop bench, cockpit open with the seat visible and a wheel-arch cut-out in the side" class="case-photo img-slot-card" width="748" height="380" loading="lazy" decoding="async">
           <div class="project-card-body">
             <span class="project-card-tag">Composites · Structural FEA</span>
             <h3>Monocoque &amp; Composites</h3>
-            <p>A load-bearing CFRP sandwich shell at 2.1 mm average thickness &mdash; RVE-homogenised laminate, four regional ply stacks, five load cases at Tsai&ndash;Wu RF &ge; 1.0.</p>
+            <p>A load-bearing carbon-fibre sandwich shell averaging 2.1 mm across regions of different core thickness and ply count &mdash; RVE-homogenised laminate, four regional ply stacks, five load cases at Tsai&ndash;Wu reserve factor &ge; 1.0.</p>
             <span class="project-card-link">Case study →</span>
           </div>
         </a>
         <a href="aerodynamics.html" class="project-card">
-          <img src="assets/img/pyrforos-iv-cfd-streamlines.png" alt="CFD result over the PYRFOROS IV body, streamlines wrapping the fastback shape with a red high-pressure region at the nose" class="case-photo img-slot-card" width="956" height="593" loading="lazy" decoding="async">
+          <img src="assets/img/pyrforos-iv-aero-card.jpg" alt="Render of the PYRFOROS IV body from the front three-quarter, a smooth carbon surface over enclosed wheels under a bubble canopy" class="case-photo img-slot-card" width="748" height="380" loading="lazy" decoding="async">
           <div class="project-card-body">
             <span class="project-card-tag">Aerodynamics · CFD</span>
             <h3>Aerodynamics &amp; CFD</h3>
-            <p>C<sub>d</sub> 0.111 (CFD) on a 0.882 m&sup2; frontal area &mdash; a component drag audit putting 40.35% on the wheel enclosures, lift logged as a cost, and what the solver report does not state.</p>
+            <p>C<sub>d</sub> 0.111 from computational fluid dynamics on a 0.882 m&sup2; frontal area &mdash; a component drag audit putting 40.35% on the wheel enclosures, lift logged as a cost, and what the solver report does not state.</p>
             <span class="project-card-link">Case study →</span>
           </div>
         </a>
         <a href="suspension.html" class="project-card">
-          <img src="assets/img/pyrforos-iv-suspension-render.png" alt="CAD assembly render of the double-wishbone front corners, central steering rack and trailing-arm rear on a plain background" class="case-photo img-slot-card" width="884" height="337" loading="lazy" decoding="async">
+          <img src="assets/img/pyrforos-iv-suspension-card.jpg" alt="The bare monocoque on a workshop stand with the front double-wishbone suspension, dampers and a brake disc fitted" class="case-photo img-slot-card" width="748" height="380" loading="lazy" decoding="async">
           <div class="project-card-body">
             <span class="project-card-tag">Vehicle Dynamics · Steering</span>
             <h3>Suspension &amp; Steering</h3>
@@ -214,7 +386,7 @@
       </div>
       <nav class="case-nav" aria-label="Case study navigation">
         <a href="projects.html" class="case-nav-back">← All projects</a>
-        <a href="pyrforos-iv.html" class="case-nav-next">Next: PYRFOROS IV →</a>
+        <a href="pyrforos-iv-concept.html" class="case-nav-next">Next: Concept &amp; architecture →</a>
       </nav>
     </div>
   </section>

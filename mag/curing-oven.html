@@ -8,7 +8,11 @@
 <meta name="author" content="Michail-Angelos Gkouvelis">
 
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="canonical" href="https://gouvelis.com/mag/curing-oven.html">
 
 
@@ -32,9 +36,8 @@
 <link rel="icon" type="image/png" href="assets/img/logo.png">
 <link rel="apple-touch-icon" href="assets/img/logo.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 
 </head>
@@ -52,6 +55,10 @@
     </a>
 
     <nav class="site-nav" aria-label="Primary">
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
         <span></span><span></span><span></span>
       </button>
@@ -69,7 +76,7 @@
     <div class="container" data-reveal>
       <p class="case-eyebrow"><a href="tucer.html" class="case-eyebrow-link">TUCer</a> / Diploma thesis · Technical University of Crete</p>
       <h1 class="case-title case-title-sm">Composite Curing Oven<span class="dot">.</span></h1>
-      <p class="case-lede">A purpose-built oven to produce the <a href="cfrp-wheel.html">CFRP wheel's</a> carbon-fibre components — thermal design modelled and sized in Simulink before the first panel was cut.</p>
+      <p class="case-lede">A purpose-built oven to produce the <a href="cfrp-wheel.html">carbon-fibre-reinforced polymer (CFRP) wheel's</a> carbon-fibre components — thermal design modelled and sized in Simulink before the first panel was cut.</p>
       <img src="assets/img/curing-oven-built.jpg" alt="Inside the oven's foil-lined chamber: a carbon-fibre rim sits on a rack under red vacuum bagging, with two thermocouple leads run in through the chamber wall" class="case-photo img-slot-case" width="1600" height="619" loading="eager" fetchpriority="high" decoding="async">
       <p class="fig-caption">FIG. 01 &mdash; A rim curing under vacuum bagging inside the finished oven</p>
     </div>
@@ -106,7 +113,7 @@
         <div class="case-prose">
           <p>The brief: hold up to 120&deg;C, ramp at up to 3&deg;C/min, and stay within &plusmn;1&deg;C once stable &mdash; tight enough to cure the wheel's resin reliably without over- or under-curing any part of it.</p>
           <p>Before building anything, I modelled the oven as a lumped-parameter thermal network in Simulink/Simscape's Foundation Library thermal domain, with its elements named for the real materials in the build: five thermal masses &mdash; Coil, Air, Insulation Board, Rock Wool, and OSB &mdash; linked by three conduction paths and two convection paths, with an ambient temperature source and a controlled heat-flow source driving the network. The loop simulated is the loop that got built: commanded cure profile &rarr; smoothing &rarr; PID &rarr; PWM &rarr; the plant, with measured temperature fed back to close it.</p>
-          <p>A 1600&nbsp;W thermal power source, switched by the controller&rsquo;s PWM duty cycle and integrated to kWh, turned the model into a sizing tool for insulation and installed power rather than a simple temperature check. Different insulation materials and thicknesses were traded off against that power budget in simulation before the first panel was cut &mdash; landing on 1.6&nbsp;kW installed (2&times;800&nbsp;W elements) against a simulated average draw of about 300&nbsp;W for a typical cure profile, for ramp margin and headroom to scale up later.</p>
+          <p>A 1600&nbsp;W thermal power source, switched by the controller&rsquo;s PWM duty cycle and integrated to kWh, turned the model into a sizing tool for insulation and installed power rather than a simple temperature check. Different insulation materials and thicknesses were traded off against that power budget in simulation before the first panel was cut &mdash; landing on 1.6&nbsp;kW installed (2&times;800&nbsp;W elements) against a simulated average draw of about 300&nbsp;W over the resin manufacturer&rsquo;s post-cure cycle plus cure cycles from the literature, for ramp margin and headroom to scale up later.</p>
         </div>
         <figure class="case-figure">
           <img src="assets/img/curing-oven-thermal-model.png" alt="Simulink block diagram of the oven's lumped thermal network: a PWM-switched 1600 W source feeding capacitance nodes for coil, air, insulation board, rock wool and OSB in series to ambient, with a kWh integrator branch" class="case-photo img-slot-case-detail" width="976" height="600" loading="lazy" decoding="async">
@@ -144,7 +151,7 @@
         <div class="case-prose">
           <p>Simulated performance met spec: both temperature plateaus (80&deg;C and 120&deg;C) held with small steady-state error, and the target ramp rate was achievable within the installed power budget.</p>
           <p>In real use, the oven ran every one of the wheel's cure cycles &mdash; 16 hours at 60&deg;C per the resin manufacturer's spec &mdash; and the moulds it cured against showed no deformation or wear across those cycles. Measured thermocouple logs to pair directly against the simulated profile are still on the list to capture.</p>
-          <p>The cured wheel components went on to the <a href="test-bench.html">instrumented test bench</a> for energy, inertia and strength testing. No numerical correlation of measured strain or deflection against the FEA was run.</p>
+          <p>The cured wheel components went on to the <a href="test-bench.html">instrumented test bench</a> for energy, inertia and strength testing. No numerical correlation of measured strain or deflection against the finite element analysis (FEA) was run.</p>
         </div>
       </div>
       <nav class="case-nav" aria-label="Case study navigation">

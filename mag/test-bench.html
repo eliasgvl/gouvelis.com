@@ -8,7 +8,11 @@
 <meta name="author" content="Michail-Angelos Gkouvelis">
 
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="canonical" href="https://gouvelis.com/mag/test-bench.html">
 
 
@@ -32,9 +36,8 @@
 <link rel="icon" type="image/png" href="assets/img/logo.png">
 <link rel="apple-touch-icon" href="assets/img/logo.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 
 </head>
@@ -52,6 +55,10 @@
     </a>
 
     <nav class="site-nav" aria-label="Primary">
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
         <span></span><span></span><span></span>
       </button>
@@ -69,7 +76,7 @@
     <div class="container" data-reveal>
       <p class="case-eyebrow"><a href="tucer.html" class="case-eyebrow-link">TUCer</a> / Diploma thesis · Technical University of Crete</p>
       <h1 class="case-title case-title-sm">Wheel Test Bench<span class="dot">.</span></h1>
-      <p class="case-lede">A multi-purpose instrumented rig, designed and built to experimentally validate the <a href="cfrp-wheel.html">CFRP wheel</a> — energy consumption, rotational inertia, and structural strength, all on one rig with custom PID control firmware.</p>
+      <p class="case-lede">A multi-purpose instrumented rig, designed and built to experimentally validate the <a href="cfrp-wheel.html">carbon-fibre-reinforced polymer (CFRP) wheel</a> — energy consumption, rotational inertia, and structural strength, all on one rig with custom PID control firmware.</p>
       <img src="assets/img/test-bench-photo.jpg" alt="The assembled wheel test bench: T-slot aluminium frame, wheel mounted for testing, motor, and electronics enclosure with E-STOP button" class="case-photo case-photo-uncropped" width="988" height="741" loading="lazy" decoding="async">
       <p class="fig-caption">FIG. 01 &mdash; Test bench, assembled and ready for testing</p>
     </div>
@@ -144,11 +151,11 @@
       <div class="case-cols">
         <div class="case-prose">
           <p>Old and new wheels were run through four repeated scenarios &mdash; {no load, 40&nbsp;kg} &times; {constant throttle, constant 35&nbsp;km/h} &mdash; for statistical reliability. Each run's telemetry was converted to SI units, split into drive/steady/decel phases by throttle and acceleration thresholds, then integrated over time: current and power to charge (Ah) and energy (Wh), speed to distance, with energy divided by distance giving Wh/km.</p>
-          <p>Rotational inertia was estimated by fitting the dynamics equation &alpha; = A&middot;I &minus; &beta;<sub>1</sub>&omega; &minus; &beta;<sub>2</sub>&omega;&sup2; &minus; &beta;<sub>3</sub> by ordinary least squares against every drive-phase sample, where A &asymp; k<sub>t</sub>/J. With the same motor torque constant and gains, comparing A between wheels gives the estimated inertia ratio J<sub>new</sub>/J<sub>old</sub> &asymp; A<sub>old</sub>/A<sub>new</sub>, where I is current, &alpha; angular acceleration and &omega; angular velocity, with a 95% confidence interval from the log-ratio's standard error. Fit quality across the four experiments was R&sup2; &asymp; 0.69&ndash;0.84.</p>
+          <p>Rotational inertia was estimated by fitting the dynamics equation &alpha; = A&middot;I &minus; &beta;<sub>1</sub>&omega; &minus; &beta;<sub>2</sub>&omega;&sup2; &minus; &beta;<sub>3</sub> by ordinary least squares against every drive-phase sample, where A &asymp; k<sub>t</sub>/J. With the same motor torque constant and gains, comparing A between wheels gives the estimated inertia ratio J<sub>new</sub>/J<sub>old</sub> &asymp; A<sub>old</sub>/A<sub>new</sub>, where I is current, &alpha; angular acceleration and &omega; angular velocity, with a 95% confidence interval from the log-ratio's standard error. J is the inertia of the whole rotating assembly &mdash; the motor, the connecting shaft and the hub together &mdash; not the wheel alone. Fit quality across the four experiments was R&sup2; &asymp; 0.69&ndash;0.84.</p>
         </div>
         <figure class="case-figure">
-          <img src="assets/img/test-bench-speed-current.png" alt="Time-series plot of the 40 kg constant-35 km/h run: both wheels track the same speed ramp and plateau, while wheel A draws a steady current of about 4.9 A against wheel B's 2.75 A. Axis labels are in Greek" class="case-photo img-slot-case-detail" width="976" height="600" loading="lazy" decoding="async">
-          <figcaption>FIG. 04 &mdash; Measured speed &amp; current, 40&nbsp;kg at 35&nbsp;km/h. Axis labels are in Greek: time (s) on the horizontal axis, speed (km/h) and current (A) on the vertical; wheel A is the old wheel and wheel B the new one.</figcaption>
+          <img src="assets/img/test-bench-speed-current.png" alt="Two stacked time-series plots of the 40 kg constant-35 km/h run, speed above and current below, wheel A (existing) in blue and wheel B (new CFRP) in orange: both wheels track the same speed ramp and plateau, while wheel A draws a steady 4.87 A against wheel B's 2.75 A" class="case-photo img-slot-case-detail" width="1340" height="824" loading="lazy" decoding="async">
+          <figcaption>FIG. 04 &mdash; Measured speed &amp; current, 40&nbsp;kg at 35&nbsp;km/h: mean of ten runs per wheel, shaded band &plusmn;1&nbsp;SD. Wheel A is the existing wheel, wheel B the new one.</figcaption>
         </figure>
       </div>
     </div>
@@ -166,7 +173,7 @@
           <figcaption>FIG. 05 &mdash; Specific energy &amp; inertia ratio by scenario</figcaption>
         </figure>
         <div class="case-prose">
-          <p>Under 40&nbsp;kg load, the new wheel used 44.3% less energy at constant speed (6.95 &rarr; 3.87&nbsp;Wh/km) and 59.1% less under constant-throttle acceleration (9.43 &rarr; 3.86&nbsp;Wh/km). Without load the gap narrowed, as expected &mdash; rolling losses dominate less of the total. The inertia ratio J<sub>new</sub>/J<sub>old</sub> stayed below 1 in all four scenarios (0.53&ndash;0.89), consistent with the wheel's own mass reduction.</p>
+          <p>Under 40&nbsp;kg load, the new wheel used 44.3% less energy at constant speed (6.95 &rarr; 3.87&nbsp;Wh/km) and 59.1% less under constant-throttle acceleration (9.43 &rarr; 3.86&nbsp;Wh/km). Those Wh/km were measured at the supply, so they include controller and motor losses: a vehicle-side figure, not a wheel-only one. Without load the gap narrowed, as expected &mdash; rolling losses dominate less of the total. The inertia ratio J<sub>new</sub>/J<sub>old</sub> stayed below 1 in all four scenarios (0.53&ndash;0.89), consistent with the wheel's own mass reduction.</p>
           <p>Strength testing on the same bench: a pressure test held 20% over operating pressure with no cracks or deformation on inspection, and a fatigue test ran 40&nbsp;kg at maximum speed for a duration equal to three race lengths with no visible damage afterwards.</p>
           <p><em>Caveat, stated in the thesis itself: applied load wasn't perfectly matched between wheels in the loaded scenarios (25&ndash;40&nbsp;kg vs. 20&ndash;40&nbsp;kg, due to eccentricity), so the loaded energy comparisons are read with that reservation.</em></p>
         </div>

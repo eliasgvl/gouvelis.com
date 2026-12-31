@@ -8,7 +8,11 @@
 <meta name="author" content="Michail-Angelos Gkouvelis">
 
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="canonical" href="https://gouvelis.com/mag/pyrforos-motor.html">
 
 
@@ -32,9 +36,8 @@
 <link rel="icon" type="image/png" href="assets/img/logo.png">
 <link rel="apple-touch-icon" href="assets/img/logo.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 
 </head>
@@ -52,6 +55,10 @@
     </a>
 
     <nav class="site-nav" aria-label="Primary">
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
         <span></span><span></span><span></span>
       </button>
@@ -67,7 +74,7 @@
 <main id="main">
   <section class="section case-hero case-hero-compact">
     <div class="container" data-reveal>
-      <p class="case-eyebrow"><a href="pyrforos-iv.html" class="case-eyebrow-link">PYRFOROS IV</a> / Drivetrain &middot; Prometheus Eco Racing (NTUA)</p>
+      <p class="case-eyebrow"><a href="prometheus.html" class="case-eyebrow-link">Prometheus Eco Racing</a> / Drivetrain &middot; NTUA</p>
       <h1 class="case-title case-title-sm">Motor &amp; Drivetrain &mdash; Mechanical Design<span class="dot">.</span></h1>
       <p class="case-lede">The mechanical side of PYRFOROS IV's in-house drive motor and the 6:1 belt drivetrain around it &mdash; an architecture sized by lap simulation that cut a reported 20 kg from powertrain mass against the prior generation's direct axle drive.</p>
       <img src="assets/img/pyrforos-iv-belt-drivetrain.jpg" alt="PYRFOROS IV's belt drivetrain installed on the car — motor-side toothed pulley on the generatively-designed mount, toothed belt, and the driven pulley/hub assembly" class="case-photo img-slot-case-compact case-photo-motor-hero" width="1800" height="1350">
@@ -101,8 +108,8 @@
       <div class="case-cols">
         <div class="case-prose">
           <p>PYRFOROS III drove its axle directly; PYRFOROS IV introduced a 6:1 belt reduction between the motor and the axle. The ratio wasn't guessed &mdash; it was selected by overlaying the motor's efficiency map onto the lap-simulation velocity profile for the Poland circuit, so the motor operates at or near its peak-efficiency point for the majority of the lap.</p>
-          <p>Running the motor at its best operating point meant a smaller motor could do the job, and that decision cascaded: a reported 20 kg came out of powertrain mass against the previous platform; the two totals&rsquo; component boundaries are not published here. The motor itself is a team design &mdash; the electrical group carried the electromagnetic design, power electronics, and controller firmware, while I designed the motor&rsquo;s mechanical integration and the drivetrain layout around it. Transmission force calculations were carried out by a teammate.</p>
-          <p>The lap simulation bears this out directly: across a full 191-second simulated lap, 38% of the sampled operating points fall in the 1,600&ndash;1,700&nbsp;rpm and 0&ndash;0.5&nbsp;N&middot;m bin &mdash; almost exactly the 1,620 RPM the 6:1 ratio produces from the car's calculated 270 rpm wheel speed at cruise. The burst-and-coast pattern in the heatmap below (throttle in short bursts, then coast) is the team's Eco-marathon driving strategy showing up directly in the motor's operating data.</p>
+          <p>Running the motor at its best operating point meant a smaller motor could do the job, and that decision cascaded: a reported 20 kg came out of powertrain mass against the previous platform. It is a whole-system comparison: the new powertrain shares no parts with the old one, and the motor is counted in the 20 kg. The motor itself is a team design &mdash; the electrical group carried the electromagnetic design, power electronics, and controller firmware, while I designed the motor&rsquo;s mechanical integration and the drivetrain layout around it. Transmission force calculations were carried out by a teammate.</p>
+          <p>The lap simulation bears this out directly: across a full 191-second simulated lap, 38% of the sampled operating points fall in the 1,600&ndash;1,700&nbsp;rpm and 0&ndash;0.5&nbsp;N&middot;m bin &mdash; almost exactly the 1,620 RPM the 6:1 ratio produces from the car's calculated 270 rpm wheel speed, which is 28&nbsp;km/h at a 0.275&nbsp;m rolling radius. The burst-and-coast pattern in the heatmap below (throttle in short bursts, then coast) is the team's Eco-marathon driving strategy showing up directly in the motor's operating data.</p>
         </div>
         <figure class="case-figure">
           <div class="motor-heat-block">
@@ -112,7 +119,7 @@
               <span style="top:100%">0</span>
             </div>
             <div class="motor-heat-plot">
-              <div class="motor-heat" role="img" aria-label="Operating-point heatmap of PYRFOROS IV's drive motor over one simulated lap (191.35 seconds, 6:1 belt configuration): RPM 0&ndash;2000 on the horizontal axis against torque 0&ndash;8.5 Nm on the vertical axis, shaded by time spent at each point. 38% of the sampled operating points fall in the 1,600&ndash;1,700 rpm, 0 to 0.5 Nm bin, matching the calculated cruise wheel speed of 270 rpm multiplied by the 6:1 reduction. The plot has no throttle axis, so it shows time at speed and torque rather than powered or coasting intervals.">
+              <div class="motor-heat" role="img" aria-label="Operating-point heatmap of PYRFOROS IV's drive motor over one simulated lap (191.35 seconds, 6:1 belt configuration): RPM 0&ndash;2000 on the horizontal axis against torque 0&ndash;8.5 Nm on the vertical axis, shaded by time spent at each point. 38% of the sampled operating points fall in the 1,600&ndash;1,700 rpm, 0 to 0.5 Nm bin, matching the calculated wheel speed of 270 rpm (28 km/h at a 0.275 m rolling radius) multiplied by the 6:1 reduction. The plot has no throttle axis, so it shows time at speed and torque rather than powered or coasting intervals.">
                 <div class="motor-heat-cell" style="grid-column:1;grid-row:1;--op:0.605;" title="RPM 0–100, Torque 8–8.5 Nm: 0.5s (0.2% of lap)"></div>
                 <div class="motor-heat-cell" style="grid-column:2;grid-row:1;--op:0.597;" title="RPM 100–200, Torque 8–8.5 Nm: 0.4s (0.2% of lap)"></div>
                 <div class="motor-heat-cell" style="grid-column:3;grid-row:1;--op:0.597;" title="RPM 200–300, Torque 8–8.5 Nm: 0.4s (0.2% of lap)"></div>
@@ -199,7 +206,7 @@
               </table>
             </div>
           </details>
-          <figcaption>FIG. 02 &mdash; Motor operating-point heatmap, one simulated lap (191.35&nbsp;s) &mdash; 38% of sampled operating points in the 1,600&ndash;1,700&nbsp;rpm, 0&ndash;0.5&nbsp;N&middot;m bin, matching cruise wheel speed &times; the 6:1 ratio</figcaption>
+          <figcaption>FIG. 02 &mdash; Motor operating-point heatmap, one simulated lap (191.35&nbsp;s) &mdash; 38% of sampled operating points in the 1,600&ndash;1,700&nbsp;rpm, 0&ndash;0.5&nbsp;N&middot;m bin, matching a 270&nbsp;rpm wheel speed (28&nbsp;km/h at a 0.275&nbsp;m rolling radius) &times; the 6:1 ratio</figcaption>
         </figure>
       </div>
     </div>
@@ -217,7 +224,7 @@
           <figcaption>FIG. 03 &mdash; Driven-side hub assembly: belt pulley, wheel hub, and brake rotor mount in one part</figcaption>
         </figure>
         <div class="case-prose">
-          <p>I carried the motor's mechanical design and the drivetrain layout that packages it into the car &mdash; 18 tracked part numbers at 4.80 kg for the drivetrain subsystem, under the same configuration-controlled BOM as the rest of the vehicle. The motor itself is 4,000&nbsp;g; the generatively-designed bracket carrying it is 3D printed aluminium with machined mounting faces, at 181&nbsp;g &mdash; the printer builds the organic load-carrying lattice, and the surfaces that actually have to fit are machined afterward.</p>
+          <p>I carried the motor's mechanical design and the drivetrain layout that packages it into the car &mdash; 18 tracked part numbers at 4.80 kg for the drivetrain subsystem, under the same configuration-controlled bill of materials (BOM) as the rest of the vehicle. The motor itself is 4,000&nbsp;g; the generatively-designed bracket carrying it is 3D printed aluminium with machined mounting faces, at 181&nbsp;g &mdash; the printer builds the organic load-carrying lattice, and the surfaces that actually have to fit are machined afterward.</p>
           <p>Splitting the part that way is a rule carried over from a different team and a different car: <a href="metal-am-motor-mount.html">a printed 316L mount at TUCer arrived 12.7&times; outside tolerance</a> because it was released as geometry with no tolerances, datums or machining stock. Nothing of that part is in this one; the specification practice it produced is.</p>
           <p>The rotor mounts to its shaft with an interference (shrink) fit rather than a keyway or spline &mdash; sized to carry up to 36.3&nbsp;Nm through a 15.4&nbsp;MPa contact pressure, assembled with a calculated thermal differential rather than a press. It's a cleaner load path for a rotating assembly at these torques, with no stress-raising keyway slot cut into the shaft.</p>
           <p>Serviceability was a design input, not an afterthought: the belt drive is fully accessible and replaceable without any structural disassembly, so routine drivetrain maintenance and belt renewal between competition attempts never touch the monocoque.</p>
